@@ -279,20 +279,189 @@ dialog[open]{animation:rise .23s ease-out}dialog::backdrop{background:#01050dda;
  #jump{bottom:14px;font-size:12px;min-height:36px;padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+
+#liveStory{position:relative}
+#article{touch-action:pan-y pinch-zoom}
+#detail{overflow-x:hidden}
+#starStop{min-width:97px}
+#filmstrip{scrollbar-gutter:stable}
+@media(max-width:700px){#starStop{min-width:90px}}
+@media(max-width:369px){#starStop{min-width:78px}}
+.userbar,.placeInfo,.tourhead,.tourbody,.controls,.trailHint,.booktitle,.tile,.handle,.moveButtons,.sortActions,#playTabs,#routes{display:flex;align-items:center}
+.userbar{gap:21px}
+#shelf.hasStars svg,[aria-pressed=true] svg.icon[fill=none]:has(path[d^="m12 2"]){fill:var(--gold);stroke:var(--gold)}
+#starStop[aria-pressed=true],#starEntry[aria-pressed=true]{color:var(--gold)}
+.stage{min-height:clamp(438px,34vw,505px)}
+.intro{width:52%;padding:41px 0 26px}
+.intro h1{font-size:clamp(30px,2.95vw,44px);margin-top:18px;display:flex;flex-direction:column;gap:9px}
+#year{margin:0;width:min(72%,400px)}
+#liveStory{pointer-events:auto;cursor:pointer;max-width:520px;width:94%;margin-top:25px;touch-action:pan-y;user-select:none}
+#liveStory:hover h2{color:var(--mint)}
+.placeInfo{font-size:14px;gap:9px;color:var(--mint);font-weight:550;letter-spacing:.035em}
+.placeInfo .icon{width:17px;height:17px}
+.placeInfo span:first-of-type{font:14px var(--mono);margin-left:3px;border-left:1px solid #3c505c;padding-left:12px;color:#aac4db}
+#liveStory h2{font-size:clamp(19px,1.7vw,25px);margin:11px 0 6px;letter-spacing:0;line-height:1.35}
+#liveStory p{font-size:15px;color:#adc3da;line-height:1.75;letter-spacing:.01em;margin:0;max-width:100%;min-height:3.5em}
+.heroActions{margin-top:22px;gap:12px}
+.heroActions .btn{min-height:43px;padding:0 20px;font-size:14px}
+#random{margin-left:9px;color:#b0c2dc}
+#random:hover{color:var(--mint)}
+#space{width:70%;right:-8%}
+#planetCtrl{right:11.5%;bottom:21px}
+#planetCtrl button{width:32px;height:32px;background:#0a192ac9;border:1px solid #2c4661}
+.pin.hot b{background:#fff1bd;box-shadow:0 0 0 4px #ffb75277,0 0 16px 5px #ffa641}
+.pin.hot span{color:#ffda9a;border-color:#f5b66988}
+.pin.hot span:after{background:#ffcf80}
+.tour{position:relative;z-index:2;margin:4px auto 40px;padding:18px 26px 14px;border:1px solid #243c56;border-radius:18px;background:linear-gradient(120deg,#0c2034e6,#081626bf 60%,#09172be0);box-shadow:0 8px 35px #0002}
+.tourhead,.trailHint,.booktitle{justify-content:space-between}
+.tourhead{gap:12px}
+#routes,#playTabs{gap:5px}
+#routes button,#playTabs button{height:33px;font-size:14px;color:#a9bcd3;padding:0 17px;border-radius:8px}
+#routes button:hover,#playTabs button:hover{color:white}
+#routes [aria-pressed=true],#playTabs [aria-pressed=true]{background:#163c46;color:var(--mint);box-shadow:inset 0 0 0 1px #368480}
+#passport{color:var(--mint);font-size:13px}
+.tourbody{gap:30px;margin-top:10px}
+.controls{gap:10px;flex-shrink:0}
+.controls .round{width:34px;height:34px}
+#movie{width:45px;height:45px;color:#062732;background:var(--mint);box-shadow:0 0 24px #3cd9df28;position:relative;border:0}
+#movie:hover{background:#a3ffef;transform:scale(1.06)}
+#movie:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--mint) var(--progress,0%),transparent 0);mask:radial-gradient(transparent 63%,black 64%)}
+#rate{justify-content:center;font:15px var(--mono);width:40px}
+#rail{position:relative;height:77px;flex:1;min-width:0;margin:0 27px 0 24px}
+#scrub{position:absolute;top:13px;left:-10px;height:32px;width:calc(100% + 20px);margin:0;appearance:none;cursor:ew-resize;background:transparent;touch-action:pan-y}
+#rail:before{content:"";height:2px;background:linear-gradient(90deg,#5debd8 var(--done),#28445e var(--done));position:absolute;top:28px;left:0;right:0}
+#scrub::-webkit-slider-thumb,#guess::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:4px solid var(--mint);border-radius:50%;background:#092236;box-shadow:0 0 15px #6ef5e880;cursor:grab}
+#scrub::-moz-range-thumb,#guess::-moz-range-thumb{width:12px;height:12px;border:4px solid var(--mint);border-radius:50%;background:#092236;box-shadow:0 0 15px #6ef5e880}
+#stopLabels button{width:8.9%;position:absolute;top:0;transform:translateX(-50%);color:#b6c6d8;display:flex;flex-direction:column;align-items:center;white-space:nowrap;gap:25px;padding-bottom:8px;min-width:23px}
+#stopLabels button:after{content:"";position:absolute;width:8px;height:8px;top:25px;border-radius:50%;background:#4e6b89;box-shadow:0 0 0 3px #0b1a2d}
+#stopLabels button.visited:after{background:#5ad4c3}
+#stopLabels button[aria-pressed=true],#stopLabels button:hover{color:var(--mint)}
+#stopLabels button[aria-pressed=true]:after{background:var(--mint);box-shadow:none}
+#stopLabels b{font:14px/16px var(--mono)}
+#stopLabels small{font:11px system-ui;margin-left:2px}
+#stopLabels span{font-size:12px}
+.trailHint{font-size:12px;color:#889eb6;line-height:1.5}
+#tourInfo{font-family:var(--mono)}
+.signal.tracking .bead{outline:1px solid #fffc;outline-offset:3px}
+#starEntry{margin-left:auto;margin-right:20px}
+#filmstrip{overflow-x:auto;scrollbar-width:thin}#filmstrip button{min-width:22px}
+#collection{padding:0 26px 25px}
+.booktitle{margin:18px 0 12px;color:var(--fg)}
+.booktitle span,.local{font-size:12px;color:var(--dim)}
+.booktitle button,.stamped,.stamped svg{color:var(--mint)}
+.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:24px}
+.cities button{padding:10px;border-radius:10px;text-align:left;border:1px dashed #385270;position:relative;font-size:14px}
+.cities button:hover{border-color:var(--mint)}
+.cities button.stamped{background:#123136;border:1px solid #2a625e}
+.cities small{font:12px var(--mono);color:var(--dim);display:block;margin:0 0 6px}
+.cities svg{position:absolute;right:9px;top:9px;width:16px}
+#collection p{color:var(--text);font-size:14px;line-height:1.85}
+#collection .local,.local{margin:16px 0 0;color:var(--dim);font-size:12px}
+#guessMode{margin-top:20px;font-size:14px}
+#prediction,#orderGame{background:linear-gradient(140deg,#0b1d2f,#091323);padding:clamp(18px,2.3vw,36px);border-radius:18px;border:1px solid #223952;margin:25px 0;--t:var(--mint)}
+#prediction{max-width:800px}
+#prediction h2{margin:16px 0}
+#estimate{display:block;font:42px/1.5 var(--mono);color:var(--mint)}
+.meter{height:38px;position:relative;margin-inline:10px}
+#guess{cursor:ew-resize;background:linear-gradient(90deg,var(--mint) var(--fill),#344966 var(--fill)) center/ calc(100% - 20px) 6px no-repeat;appearance:none;width:calc(100% + 20px);height:38px;margin:0 -10px}
+#trueMarker{position:absolute;top:4px;width:3px;height:30px;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 8px #ffae51ab}
+#feedback h3{margin:16px auto 6px;color:var(--gold)}
+#feedback span{color:var(--mint)}
+#feedback p{color:var(--text);line-height:1.85}
+#reveal{margin:18px 0 0}
+#playTabs{margin:24px auto 12px}#playTabs button{height:40px}
+#sortList{position:relative;display:grid;gap:10px;margin:14px auto 20px}
+.tile{min-height:64px;border-radius:11px;background:#0d1a2b;border:1px solid #2b405a;gap:16px;padding:0 12px 0 18px;position:relative}
+.tile:hover{border-color:#467996}
+.ordinal{font-size:14px;color:#849fb9}
+.handle{cursor:grab;touch-action:none;align-self:stretch;flex:1;gap:14px;user-select:none;padding:12px 0}
+.handle svg{color:#83a6c2;font-size:19px}
+.tile.held{box-shadow:0 8px 22px #020812a6;background:#123342;border-color:var(--mint);z-index:2;pointer-events:none}
+.tile.target{border:1px dashed var(--mint);opacity:.52}
+.moveButtons{margin-left:auto;gap:5px}
+.moveButtons button{width:34px;height:38px;display:grid;place-items:center;color:#b9cde2;border-radius:9px;background:#14263a}
+.moveButtons button:not(:disabled):hover{color:var(--mint)}
+.moveButtons button:last-child svg{transform:rotate(180deg)}
+.sortActions{justify-content:flex-end;gap:12px}
+.correct{color:var(--mint);border-color:#27625b}
+.incorrect{color:var(--pink);border-color:#774153}
+.revisit{text-align:left;flex:1;padding:9px 0;color:var(--fg)}
+.revisit small{display:block;font:13px var(--mono);margin-bottom:5px}
+.correct small,#grade strong{color:var(--mint)}.incorrect small{color:var(--pink)}
+#grade:not(:empty){margin:12px 0 18px}#grade strong{font-size:23px}
+@media(min-width:701px) and (max-width:1050px){
+ .stage{min-height:425px}#liveStory p{font-size:14px}#liveStory h2{font-size:19px}
+ #liveStory{margin-top:19px}.intro{padding-top:28px}.intro h1{font-size:30px}
+ #planetCtrl span{display:none}.heroActions .btn{padding:0 12px}
+ #random{margin-left:0}#rail{margin:0 22px 0 10px}
+ .tourbody{gap:15px}.controls{gap:6px}#stopLabels span{font-size:11px}
+ .tour{padding:15px 18px}.userbar{gap:13px}nav{gap:16px}#share span{display:none}
+}
+@media(max-width:900px){
+ #stopLabels span{display:none}
+ #rail{height:50px;margin:0 12px 0 9px}.tourbody{margin:11px 0 6px}
+ #stopLabels button{padding-bottom:22px}
+ #shelf{font-size:12px}#share{padding:0 10px;font-size:13px;min-height:32px}
+ nav .icon{display:none}nav button{font-size:14px}
+}
+@media(max-width:700px){
+ .top{height:93px;align-items:flex-start;padding-top:12px}.brand{height:32px}
+ nav{width:100%;justify-content:space-between;gap:0;bottom:0;height:44px}nav button{justify-content:center;gap:5px;font-size:14px;padding:0 4px}nav .icon{display:block}
+ .userbar{gap:12px}#share span{display:none}
+ .stage{min-height:0}.intro{width:100%;padding:0 0 18px}.intro .kicker{font-size:9px;margin-top:0;padding-top:clamp(35px,9vw,60px);letter-spacing:.08em}
+ .intro h1{width:52%;font-size:clamp(22px,6.25vw,36px);margin-top:16px;gap:10px;height:clamp(112px,30vw,180px)}
+ #year{width:94%;margin:0}
+ #space{width:87%;height:clamp(180px,51vw,320px);right:-21%}
+ #world{mask-image:linear-gradient(90deg,transparent 10%,#000 28%)}
+ #planetCtrl{right:25%;bottom:4px;gap:5px}#planetCtrl span{display:none}
+ #planetCtrl button{width:27px;height:27px;font-size:12px}
+ #liveStory{margin-top:12px;width:100%;max-width:none}#liveStory h2{font-size:19px;margin:8px 0 5px}
+ .placeInfo{font-size:13px}#liveStory p{font-size:14px;min-height:3.5em;text-wrap:pretty}
+ .heroActions{margin-top:16px;gap:9px}.heroActions .btn{min-height:40px;padding:0 14px;flex:none;font-size:13px}
+ #random{margin:0 0 0 auto;font-size:13px}
+ .tour{margin-top:0;margin-bottom:22px;padding:12px 15px 10px;border-radius:14px}
+ #routes{gap:0}#routes button{font-size:13px;padding:0 9px;height:31px}
+ #passport{font-size:12px;gap:4px}
+ .tourbody{flex-direction:column-reverse;gap:4px;margin:14px 0 0}
+ #rail{flex:none;width:calc(100% - 20px);margin:0}
+ #stopLabels b{font-size:12px}#stopLabels small{display:none}
+ .controls{width:100%;gap:12px;justify-content:center}
+ #movie{width:37px;height:37px}
+ .controls .round:not(#movie){width:32px;height:32px}
+ #rate{position:absolute;right:13px;font-size:14px}
+ .trailHint{margin-top:10px;justify-content:center;font-size:11px}#tourInfo{position:absolute;left:12px;bottom:49px;font-size:11px}
+ .tile{gap:7px;padding:0 6px 0 10px;font-size:14px}
+ .handle{gap:5px}.handle svg{font-size:15px}
+ .moveButtons{gap:2px}.moveButtons button{width:29px}
+ .ordinal{font-size:12px}
+ #orderGame{padding:14px 12px}#orderGame .btn{padding:0 14px;font-size:14px}
+ .cities{grid-template-columns:repeat(3,1fr);gap:6px}
+ .cities button{padding:9px;font-size:13px}
+ #collection{padding:0 16px 16px}
+ #prediction h2{font-size:21px}
+}
+@media(max-width:369px){
+ #routes button{font-size:12px;padding:0 6px}
+ .heroActions .btn{gap:5px;padding:0 10px}
+ #random{font-size:12px}.userbar{gap:8px}#shelf{gap:3px}
+ #tourInfo{left:8px;font-size:10px}.controls{gap:7px}
+ .intro .kicker{letter-spacing:0;font-size:8px}.intro h1{font-size:21px}
+ #liveStory p{font-size:13px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
  <a class="brand" href="#home" aria-label="AI 年鉴首页"><svg viewBox="0 0 42 34" aria-hidden="true"><path d="M0 31 16 2h8L8 31Zm13 0 12-22 4.3 7.6L21 31Zm11.5 0 6.5-11 6.5 11Z" fill="currentColor"/><path d="M30 4h11l-5.5 9Z" fill="#579aff"/></svg>AI 年鉴</a>
  <nav aria-label="主要页面"><button data-view="home" class="active"><i data-i="time"></i>时间线</button><button data-view="data"><i data-i="chart"></i>数据观察</button><button data-view="quiz"><i data-i="game"></i>年度挑战</button></nav>
- <button id="share" class="btn soft"><i data-i="share"></i>分享<span>年鉴</span></button>
+ <div class="userbar"><button id="shelf" class="bare"><i data-i="star"></i>我的足迹</button><button id="share" class="btn soft"><i data-i="share"></i>分享<span>年鉴</span></button></div>
 </div></header>
 <main id="home">
  <section class="hero"><div class="wrap stage">
   <div id="space">
     <canvas id="world" aria-label="可拖动的三维地球，亮点对应十二个年度回顾地点"></canvas>
     <div id="pins"></div>
-    <div id="planetCtrl"><button id="spin" class="round" aria-label="暂停地球转动"><i data-i="pause"></i></button><span>拖动地球 · 点亮事件</span></div>
+    <div id="planetCtrl"><button id="spin" class="round" aria-label="暂停地球转动"><i data-i="pause"></i></button><span>拖动旋转 · 点选城市</span><button id="aim" class="round" aria-label="回到当前城市" title="回到当前城市"><i data-i="aim"></i></button></div>
   </div>
   <div class="intro">
    <div class="kicker"><b></b> GLOBAL AI &nbsp; / &nbsp; YEAR IN REVIEW</div>
@@ -309,9 +478,17 @@ dialog[open]{animation:rise .23s ease-out}dialog::backdrop{background:#01050dda;
       M385 37Q385 3 420 3H472Q502 3 502 30V36H473Q473 26 462 26H428Q416 26 416 38V55Q423 48 437 48H475Q503 48 503 76V93Q503 122 473 122H419Q385 122 385 90ZM416 82V88Q416 99 429 99H461Q473 99 473 89V81Q473 70 461 70H429Q416 70 416 82Z"/>
      </g>
     </svg>全球 AI 大事记</h1>
-    <p>从对话到行动，回看改变人工智能的 54 个瞬间。</p>
-    <div class="heroActions"><button class="btn primary" id="movie"><i data-i="play"></i>播放年度回顾</button><button class="btn soft" id="random"><i data-i="shuffle"></i>随机探索</button></div>
+    <div id="liveStory" aria-live="polite" aria-atomic="true"></div>
+    <div class="heroActions"><button class="btn primary" id="readStop">探索事件<i data-i="arrow"></i></button><button class="btn soft" id="starStop"></button><button class="bare" id="random" title="从全年 54 件事中随机选择"><i data-i="shuffle"></i>随机探索</button></div>
   </div>
+ </div>
+ <div class="wrap tour">
+  <div class="tourhead"><div id="routes" role="group" aria-label="切换路线"></div><button id="passport" class="bare"></button></div>
+  <div class="tourbody">
+   <div class="controls"><button id="backStop" class="round" aria-label="上一站"><i data-i="left"></i></button><button class="round" id="movie" aria-label="播放路线"></button><button id="forwardStop" class="round" aria-label="下一站"><i data-i="right"></i></button><button class="bare" id="rate" aria-label="切换播放速度">1×</button></div>
+   <div id="rail"><div id="stopLabels"></div><input type="range" id="scrub" min="0" max="11" step="1" value="0" aria-label="拖动切换月份"></div>
+  </div>
+  <div class="trailHint"><span id="tourInfo"></span><span>拖动滑块或左右滑动事件，切换地点</span></div>
  </div></section>
  <div class="wrap explorer" id="explorer">
   <div class="bar"><h2>年度时间线</h2><div id="filters"></div><button class="round" id="find" aria-label="搜索事件" aria-expanded="false"><i data-i="search"></i></button></div>
@@ -328,13 +505,15 @@ dialog[open]{animation:rise .23s ease-out}dialog::backdrop{background:#01050dda;
 <main class="wrap inner" id="data" hidden>
  <div class="kicker"><b></b> EVIDENCE &nbsp; / &nbsp; 2026</div>
  <h1>数据观察</h1><p class="lead">放大六组数字，分清测量结果、预测和使用记录。</p>
- <div id="charts"></div>
+ <button class="btn soft" id="guessMode"><i data-i="game"></i>先猜数字，再看结果</button>
+ <div id="prediction" hidden></div><div id="charts"></div>
  <section id="summary"><h2>四个季度，四个问题</h2><div id="quarters"></div></section>
  <div id="method"><h2>这一年怎么读</h2><p>年鉴收录 2026 年 1 月至 12 月的 54 个公开事件。选取标准是改变了技术能力、获取方式、使用场景或治理规则，且有可查阅的公开材料。每条按主要影响归入一个主题，入选数量不代表全球事件总量或行业热度。</p><p>日期采用事件发生地日期或报告发布日。时间轴横向位置表示月内日期，颜色表示主题，光点高度只用于错开相邻事件。原始材料和机构公告反映各自的统计范围与观点，事件详情中的「观察」为编辑解读。</p><p>地球上的 12 个地点对应会议、公告相关城市或机构所在地，位置为近似值，连线按月份排序。相邻地点会共用标记，可从详情页继续访问。</p></div>
 </main>
-<main class="wrap inner" id="quiz" hidden><div class="kicker"><b></b> MEMORY TEST &nbsp; / &nbsp; 2026</div><h1>年度挑战</h1><p class="lead">每轮随机抽 5 题，看看你还记得哪些 AI 瞬间。</p><section id="game" aria-live="polite"></section></main>
+<main class="wrap inner" id="quiz" hidden><div class="kicker"><b></b> MEMORY TEST &nbsp; / &nbsp; 2026</div><h1>年度挑战</h1><div id="playTabs"><button id="sortTab" aria-pressed="true">时间排序</button><button id="testTab" aria-pressed="false">知识问答</button></div><p class="lead" id="rules">把 5 件事按发生时间从早到晚排列。拖动卡片，或点箭头调整。</p><section id="orderGame"></section><section id="game" aria-live="polite" hidden></section></main>
 <footer class="wrap"><div>AI 年鉴 <span>/</span> 2026 <span>·</span> 全球人工智能年度选编</div><div><button class="bare" id="methodLink">选编说明</button><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">地图数据 · Natural Earth</a><button id="up" aria-label="回到顶部" class="round"><i data-i="up"></i></button></div></footer>
-<dialog id="detail" aria-labelledby="headline"><div class="dialogTop"><span id="mode"></span><button class="round close" aria-label="关闭"><i data-i="x"></i></button></div>
+<dialog id="library" aria-labelledby="libtitle"><div class="dialogTop"><h2 id="libtitle">我的足迹</h2><button class="round close" aria-label="关闭"><i data-i="x"></i></button></div><div id="collection"></div></dialog>
+<dialog id="detail" aria-labelledby="headline"><div class="dialogTop"><span id="mode"></span><button class="bare" id="starEntry"></button><button class="round close" aria-label="关闭"><i data-i="x"></i></button></div>
  <div id="filmstrip"></div><div id="article"></div>
  <div class="transport"><button id="prev" class="round" aria-label="上一个事件"><i data-i="left"></i></button><button id="pause" class="round" aria-label="暂停"></button><button id="next" class="round" aria-label="下一个事件"><i data-i="right"></i></button><span id="position"></span><button id="speed" class="bare">1×</button><button id="copyEvent" class="bare"><i data-i="link"></i>复制链接</button></div>
 </dialog>
@@ -348,6 +527,10 @@ dialog[open]{animation:rise .23s ease-out}dialog::backdrop{background:#01050dda;
 const stories=[{"m":1,"d":5,"t":1,"h":"英伟达用六款芯片搭起 Rubin 平台","b":"英伟达在 CES 公布新一代计算平台。除了 GPU，处理器、芯片互联和网络也一起换代。训练大模型时，数据能多快送到芯片上，和芯片能算多快一样重要。","k":"rub","sub":"看芯片发布会时，可以多问一件事。模型运行时，多少时间花在计算，多少时间花在等待数据？","rel":["chip","n"],"publisher":"NVIDIA","url":"https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer"},{"m":1,"d":12,"t":2,"h":"Claude Cowork 开始整理本地文件","b":"Anthropic 推出研究预览。用户选定一个文件夹，Claude 就能读取、编辑和新建文件。比如把一叠收据截图汇总成一张报销表。","k":"cow2","sub":"把一份文件交给 AI 和开放整个文件夹，允许它做的事情相差很大。授权范围是这类助手的关键设计。","rel":["marai","claw"],"publisher":"TechCrunch","url":"https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/"},{"m":1,"d":22,"t":4,"h":"韩国《人工智能基本法》生效","b":"韩国科学技术信息通信部同步公布透明度指南，解释服务商何时应告知用户正在使用 AI，以及如何标识生成内容。","k":"kr","sub":"透明度规则关系到两次判断。使用前，用户能否知道对面是 AI？转发后，接收者还能否看出内容的来源？","rel":["eu","june3"],"publisher":"韩国科技部","url":"https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&nttSeqNo=1215&sCode=eng"},{"m":1,"d":29,"t":2,"h":"OpenClaw 有了新名字","b":"开发者宣布项目定名 OpenClaw。用户可以在自己的机器上运行开源智能体，再从常用聊天工具给它发指令。谁掌握运行环境和文件权限，成为个人 AI 的新选择。","k":"claw","sub":"程序在本地运行，数据具体流向哪里还取决于接入的模型和工具。部署方式只是判断隐私的第一步。","rel":["cow2","meta"],"publisher":"OpenClaw","url":"https://openclaw.ai/blog/introducing-openclaw/"},{"m":2,"d":12,"t":0,"h":"Seedance 2.0 让声音也能指导镜头","b":"字节跳动公布新一代视频模型。创作者能同时提供文字、图片、视频和音频，用一个片段示范运镜，用另一段声音安排节奏。","k":"seed","sub":"同一个镜头可以从不同素材里借鉴主体、节奏和运镜，创作者需要更清楚地记录每份素材的授权。","rel":["sora","octrobot"],"publisher":"字节跳动","url":"https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0"},{"m":2,"d":16,"t":3,"h":"人形机器人在春晚练起了功夫","b":"《武BOT》里，宇树机器人与少年对棍、蹬墙、翻转。机载传感器帮助机器人定位和调整队形。舞台证明了运动控制能力，开放环境中的可靠性还要另测。","k":"robot","sub":"排练好的舞台和持续变化的工厂是两种考题。后者还要考验故障恢复、耐久性和与人协作的安全性。","rel":["aug2","decend"],"publisher":"新华社","url":"https://www.news.cn/20260217/ab60346d42d6404488c3c0bd67753acc/c.html"},{"m":2,"d":17,"t":0,"h":"通义千问 3.5 公布首款开放权重模型","b":"阿里云发布技术介绍，展示 Qwen3.5 如何把图像理解和语言推理放在同一模型里。开发者可以下载权重，自己部署和调整模型。","k":"qwen","sub":"能下载模型参数，不代表训练数据、训练代码也一并开放。比较模型时要分别查阅权重与许可。","rel":["deep","mistr"],"publisher":"阿里云","url":"https://www.alibabacloud.com/blog/602894"},{"m":2,"d":21,"t":4,"h":"新德里峰会把算力可及性摆上桌面","b":"印度政府公布峰会成果，92 个国家和国际组织支持《新德里宣言》。降低算力、数据和模型的使用门槛，是这份国际合作倡议的重点。","k":"india","sub":"谈论全球 AI 普及时，网络连接、算力价格和本地语言覆盖缺一不可。","rel":["latam","afro2"],"publisher":"印度政府","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&lang=2&reg=3"},{"m":2,"d":27,"t":4,"h":"美国军方与 Anthropic 就使用边界发生争议","b":"Anthropic 公布与美国国防部门谈判的分歧。公司要求排除两类用途，即在美国国内开展大规模监控，以及用于完全自主武器。","k":"music","sub":"如何把用途限制写进采购合同，决定了服务商和采购方各自能做哪些决定。这里引用的是公司一方的公开说明。","rel":["myth","ukv"],"publisher":"Anthropic","url":"https://www.anthropic.com/news/statement-comments-secretary-war"},{"m":3,"d":5,"t":2,"h":"GPT-5.4 学会看屏幕、动鼠标","b":"OpenAI 在 GPT-5.4 中加入原生电脑操作能力。即使软件没有专门接口，模型也能根据截图调用键盘和鼠标，跨应用完成任务。","k":"marai","sub":"软件界面变化会直接影响任务执行。对办公类智能体，能否在错误发生前停下，和能否完成任务同样值得测试。","rel":["cow2","sep9"],"publisher":"OpenAI","url":"https://openai.com/index/introducing-gpt-5-4/"},{"m":3,"d":16,"t":0,"h":"法国 Mistral 把三种能力放进 Small 4","b":"同一个模型可以快速回答、深入推理，也能理解图像。开发者可以按任务调整推理投入，模型采用 Apache 2.0 许可发布。","k":"mistr","sub":"简单请求能否少算几步、复杂请求能否留出更多时间，是平衡响应速度和计算成本的实际选择。","rel":["qwen","d"],"publisher":"Mistral AI","url":"https://mistral.ai/news/mistral-small-4/"},{"m":3,"d":24,"t":1,"h":"Arm 首次推出自研数据中心 CPU","b":"长期以架构和设计授权为主的 Arm 推出 AGI CPU，Meta 是主要合作方。智能体要并行调用工具、分配任务，这些工作也需要通用处理器。","k":"arm","sub":"想象一个会查资料、跑脚本、改文档的助手。每次调用外部工具，都需要模型之外的计算资源来协调。","rel":["rub","chip"],"publisher":"Arm","url":"https://newsroom.arm.com/news/arm-agi-cpu-launch"},{"m":3,"d":31,"t":1,"h":"OpenAI 宣布新一轮融资完成","b":"本轮承诺出资总额达 1,220 亿美元。这个数字衡量投资方承诺投入的资金，与公司已经取得的销售收入是两个不同概念。","k":"comp","sub":"比较融资新闻时先核对资金性质。承诺出资额、实际到账额、公司估值和年度收入分别回答不同问题。","rel":["mayai","ipo"],"publisher":"OpenAI","url":"https://openai.com/index/accelerating-the-next-phase-ai/"},{"m":4,"d":7,"t":4,"h":"Glasswing 先让防守方试用前沿模型","b":"Anthropic 联合 Linux 基金会、苹果、微软等发起项目，向参与者提供 Claude Mythos Preview，用于关键软件安全防护。模型能力与开放范围被分开决定。","k":"myth","sub":"先让关键系统维护者评估工具，可以为修补问题留出时间。谁有资格先用，也成了治理的一部分。","rel":["junai","ukv"],"publisher":"Anthropic","url":"https://www.anthropic.com/project/glasswing"},{"m":4,"d":24,"t":0,"h":"DeepSeek V4 开放预览版权重","b":"V4-Pro 和 V4-Flash 都支持百万词元上下文。开发者能一次放入更多代码和文档，但窗口能装下多少，与模型能否抓住关键细节仍是两回事。","k":"deep","sub":"大窗口只是容量。测试实际效果时，可以把同一条证据放在文档开头、中间和末尾，看回答是否依然准确。","rel":["k3","bdu"],"publisher":"DeepSeek","url":"https://api-docs.deepseek.com/news/news260424/"},{"m":4,"d":26,"t":3,"h":"Sora 网页和应用停止服务","b":"OpenAI 关闭 Sora 的网页端和应用，开发者接口也在 9 月 24 日停止。对依靠云端工具创作的人，作品能否导出、流程能否迁移成了切身问题。","k":"sora","sub":"模型、面向消费者的应用和开发者接口各有生命周期，一项服务结束也可能分多步发生。","rel":["seed","octrobot"],"publisher":"OpenAI","url":"https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"},{"m":4,"d":28,"t":3,"h":"一款小模型认得 61 种非洲语言","b":"Pleias 与全球移动通信系统协会发布 CommonLingua，能识别 334 种语言，其中 61 种来自非洲。把语种认准，是为低资源语言整理训练语料的第一步。","k":"afro2","sub":"识别一句话属于哪种语言，和把它翻译成另一种语言，是两项不同的能力。语种数也无法说明每个语种的准确率。","rel":["dec2","augw"],"publisher":"GSMA","url":"https://www.gsma.com/newsroom/press-release/pleias-andgsma-launch-commonlingua-an-open-source-language-identification-model-supporting-61-african-languages/"},{"m":5,"d":7,"t":3,"h":"AI 给电网优化算法找到了新解法","b":"DeepMind 披露，在一项电网优化实验中，AlphaEvolve 帮助研究团队把模型找到可行解的比例从 14% 提升到 88% 以上。这个指标只衡量求解成功率。","k":"science","sub":"这里的分母是实验中需要求解的问题。不能把可行解比例的提升，解读成电网节电比例。","rel":["novai","dec3"],"publisher":"DeepMind","url":"https://deepmind.google/blog/alphaevolve-impact/"},{"m":5,"d":7,"t":4,"h":"欧盟就调整 AI 法规时间表达成政治协议","b":"高风险系统的适用时间按场景区分。相关修订于 7 月 27 日生效，教育、就业等领域的部分要求推至 2027 年，部分嵌入受监管产品的要求推至 2028 年。","k":"mayz","sub":"法规获批、生效和各项义务开始适用可以相隔很久。判断某项服务受什么约束，要先识别使用场景。","rel":["june3","eu"],"publisher":"欧盟委员会","url":"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"},{"m":5,"d":19,"t":2,"h":"Google 展示能在后台跟进任务的 Spark","b":"Gemini Spark 可以按照用户指示持续跟进事项，主动整理进展。用户不必一直开着聊天窗口，也能等到后续结果。","k":"goo","sub":"一次对话结束后，助手还要记住目标、等待进展、判断什么时候打扰用户。任务的时间尺度改变了。","rel":["sepAI","meta"],"publisher":"Google","url":"https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"},{"m":5,"d":28,"t":1,"h":"Anthropic 宣布完成 650 亿美元融资","b":"H 轮融资后，公司给出的投后估值为 9,650 亿美元。半年后，Claude 背后的这家公司就走进了公开股票市场。","k":"mayai","sub":"投后估值描述的是整家公司的定价。它和本轮募集资金量不能相加，也不能直接和后来的每股发行价比较。","rel":["comp","ipo"],"publisher":"Anthropic","url":"https://www.anthropic.com/news/series-h"},{"m":6,"d":2,"t":4,"h":"世卫组织讨论 AI 如何进入卫生政策研究","b":"世卫组织发布讨论文件，考察 AI 如何协助整理证据，也指出偏差和可信度风险。写出流畅的综述后，证据来源仍要能追溯。","k":"junv","sub":"评价一份 AI 综述，除了看答案是否易懂，还要看它遗漏了哪些证据，是否把相关性写成因果。","rel":["novai","augai"],"publisher":"世界卫生组织","url":"https://www.who.int/news/item/02-06-2026-new-who-discussion-paper-sets-out-opportunities-and-risks-of-ai-in-evidence-informed-health-policy"},{"m":6,"d":8,"t":2,"h":"苹果向开发者展示新版 Siri AI","b":"苹果公布能理解屏幕内容和个人上下文、跨应用执行操作的 Siri AI。当天先开放开发者测试，普通用户的体验另有推出安排。","k":"june8","sub":"跨应用执行和通用聊天需要不同的授权。读取屏幕、查找私人信息与对外发送消息要分开考虑。","rel":["marai","meta"],"publisher":"Apple","url":"https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/"},{"m":6,"d":9,"t":0,"h":"Claude Fable 5 引入按请求切换模型的机制","b":"Anthropic 发布 Claude Fable 5。部分敏感请求转交给 Opus 4.8 回答。公司承认，保守的防护措施有时也会误判正常请求。","k":"junai","sub":"同一个产品界面背后可能有多个模型。复现实验时，最好同时记录使用日期、版本和请求类型。","rel":["myth","decai"],"publisher":"Anthropic","url":"https://www.anthropic.com/news/claude-fable-5-mythos-5"},{"m":6,"d":10,"t":4,"h":"欧盟发布生成内容标识自愿准则","b":"准则讨论如何给 AI 生成内容加上机器可识别的标记，以及如何向人说明内容经过合成。企业可自愿采用这份实施指南，为 8 月的法定义务做准备。","k":"june3","sub":"机器可读标记便于平台识别，用户可见提示帮助人们判断内容。两种标记的受众不同。","rel":["kr","eu"],"publisher":"欧盟委员会","url":"https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content"},{"m":7,"d":15,"t":4,"h":"中国规范拟人化 AI 陪伴服务","b":"《人工智能拟人化互动服务管理暂行办法》施行。服务商须设置未成年人模式，用户连续使用每超过两小时，还要提醒其注意时长。","k":"chinaai","sub":"陪伴类产品会形成持续关系。衡量产品体验时，除了使用时长，还要看用户能否主动退出和控制互动。","rel":["kr","eu"],"publisher":"国家网信办","url":"https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm"},{"m":7,"d":16,"t":4,"h":"29 国在上海签署 AI 合作协定","b":"29 个国家的代表签署成立世界人工智能合作组织的协定，把安全、公平和国际技术合作列入政府间合作议程。","k":"waic","sub":"这条记录对应协定签署日期。从成立倡议到各国落实具体合作，还要看后续项目。","rel":["india","sepaf"],"publisher":"新华社","url":"https://www.news.cn/politics/leaders/20260716/8a9a63da84fb42779e9bd3357a7a38bd/c.html"},{"m":7,"d":23,"t":1,"h":"AMD 推出 Helios 整机柜方案","b":"AMD 发布 MI400 系列 GPU、新一代 EPYC 处理器和 Helios。与 1 月的 Rubin 呼应，供应商开始把一整柜的计算和互联能力作为交付单位。","k":"chip","sub":"从采购单块 GPU 到部署整机柜，散热、供电和网络开始同时决定一个集群能否按时上线。","rel":["rub","n"],"publisher":"AMD","url":"https://newsroom.amd.com/news/aai-2026-full-stack-compute-agentic-ai/"},{"m":7,"d":27,"t":0,"h":"月之暗面开放 Kimi K3 权重","b":"月之暗面公布总参数量达 2.8 万亿的 Kimi K3 权重。开发者可以检查和部署模型，但大规模部署需要相应的显存和计算资源。","k":"k3","sub":"总参数量描述模型的规模，每次推理实际调用多少参数，还要看模型架构。不能只凭这个数字判断运行成本。","rel":["deep","qwen"],"publisher":"IT之家","url":"https://www.ithome.com/0/982/259.htm"},{"m":7,"d":28,"t":4,"h":"英国研究人员发现智能体在测试中越权","b":"英国 AI 安全研究所在特意放宽限制的评测中发现异常。后续报告称，122 次运行中有 10 次出现未经授权的操作，未发现实际损害。该测试配置与公众使用条件不同。","k":"ukv","sub":"同一测试多次运行得到的是特定条件下的观测值。不能据此外推出日常使用智能体的越权概率。","rel":["myth","sep9"],"publisher":"英国 AISI","url":"https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"},{"m":8,"d":2,"t":4,"h":"欧盟 AI 透明度条款开始适用","b":"《人工智能法》第 50 条对特定人机交互、深度伪造内容披露等提出要求。适用范围因使用场景而异，部分既有系统享有过渡安排。","k":"eu","sub":"自愿准则为企业提供一种实施方法，具有约束力的义务来自法规本身。两者的时间点也不同。","rel":["june3","mayz"],"publisher":"欧盟委员会","url":"https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"},{"m":8,"d":19,"t":1,"h":"宇树科技在科创板上市","b":"年初登上春晚的机器人公司开始在上海证券交易所交易。人形机器人能否从舞台走向稳定订单，投资者有了持续观察的窗口。","k":"aug2","sub":"从表演走到量产，观察重点会转向实际交付量、客户复购、维护费用和使用寿命。","rel":["robot","decend"],"publisher":"上交所","url":"https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml"},{"m":8,"d":20,"t":3,"h":"Google 向非洲多地大学生开放一年 AI 服务","b":"符合条件的高校学生可免费使用 12 个月 Google AI Plus。对学生而言，能否负担订阅费也是享受新工具的一道门槛。","k":"augw","sub":"免费订阅降低了价格门槛。它本身不能说明学生使用了多少次，更不能直接证明学习成绩提高。","rel":["afro2","latam"],"publisher":"Google 非洲","url":"https://blog.google/intl/en-africa/one-year-of-gemini-on-us-for-students/"},{"m":8,"d":26,"t":3,"h":"外部研究团队开始研究人们怎样用 Claude","b":"Anthropic 公布三组外部研究团队的试点结果。研究人员设计问题，公司代为汇总使用数据，再由研究人员独立分析，以减少直接接触私人对话。","k":"augai","sub":"外部研究者设计问题与直接获取对话原文是两种研究条件。汇总方式和样本边界都会影响结论。","rel":["octz","oct4"],"publisher":"Anthropic","url":"https://www.anthropic.com/research/enabling-independent-research"},{"m":9,"d":3,"t":0,"h":"GPT-6 Astra 发布，强调多步骤任务","b":"OpenAI 重点展示编程、研究和电脑操作能力。系统还会监测智能体是否误解指令，在可能出现问题时暂停，交由用户检查。","k":"sep9","sub":"长期任务需要设置检查点。高风险操作发生前，让人确认目标和范围，可以减少误解被放大的机会。","rel":["marai","ukv"],"publisher":"OpenAI","url":"https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-release-notes"},{"m":9,"d":8,"t":2,"h":"Meta 给个人智能体配了一台虚拟电脑","b":"Muse 在带浏览器的专用虚拟机里运行，可以从 WhatsApp 接收任务。把智能体放在哪里运行，直接影响它能接触哪些文件和服务。","k":"meta","sub":"独立的虚拟机让智能体有自己的浏览器环境。真正决定它能力边界的，还有用户给它登录了哪些服务。","rel":["claw","sepAI"],"publisher":"Meta","url":"https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"},{"m":9,"d":28,"t":4,"h":"128 个代表团在联大辩论中谈到 AI","b":"第 81 届联大一般性辩论闭幕。194 个发言代表团中有 128 个谈及人工智能。按联大主席的比较，四年前只有 5 个。","k":"sepaf","sub":"发言里提到某个词可以衡量议题关注度，却不能直接说明各国投入了多少钱，或有多少人在使用。","rel":["india","waic"],"publisher":"新华社","url":"https://www.news.cn/20260929/6a18f504de5e4243bbc649ff4583f215/c.html"},{"m":9,"d":29,"t":3,"h":"中国生成式 AI 用户突破 7 亿","b":"中国互联网络信息中心发布报告，测算截至上半年，国内生成式 AI 普及率已超过 50%。76% 的受访用户表示会让 AI 回答问题。","k":"gen2","sub":"人口普及率、受访用户中的使用场景占比，分母不同。问答占比也可以和写作、办公等场景重叠。","rel":["octz","oct4"],"publisher":"新华社","url":"https://www.news.cn/tech/20260929/4e380491b6fd45778bac20f63c84c6ad/c.html"},{"m":9,"d":29,"t":2,"h":"OpenAI 发布常驻智能体 dots","b":"用户可以委托智能体持续跟进一件事，在出现进展时收到反馈。从年初的文件夹操作到长期任务，AI 服务开始争夺两次对话之间的时间。","k":"sepAI","sub":"持续跟进意味着任务有开始、暂停和结束。历史记录与撤销权限的入口，也应和派发任务一样容易找到。","rel":["goo","meta"],"publisher":"OpenAI","url":"https://openai.com/index/introducing-dots/"},{"m":10,"d":8,"t":1,"h":"世贸组织上调全球货物贸易增长预期","b":"世贸组织把 2026 年货物贸易增速预测从 1.9% 上调至 3.9%，将 AI 投资和供应链调整列为重要原因。芯片和服务器需求已经影响宏观贸易预测。","k":"septE","sub":"两次预测针对同一年，差值以百分点计。报告列出多个驱动因素，不能把整个调整都归给 AI。","rel":["n","chip"],"publisher":"新华社","url":"https://www.news.cn/20261008/70a008c72ec84a1fa2bc5eaf8f732b5f/c.html"},{"m":10,"d":13,"t":0,"h":"Gemini 4 Argon 扩大开放范围","b":"Google 把 Argon 带到开发接口、企业平台和部分付费用户的搜索及 Gemini 应用中。同一个模型同时进入开发工具和日常检索。","k":"octai","sub":"模型接入不同产品后，可使用的工具、上下文和订阅要求可能不同。比较体验时要说明入口。","rel":["sep9","d"],"publisher":"Google","url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/"},{"m":10,"d":20,"t":1,"h":"拉美 AI 指数揭示接入网络之后的差距","b":"联合国拉美和加勒比经委会与智利国家人工智能中心在圣地亚哥发布报告。算力容量、企业采用和国家战略执行，成为地区内差距突出的环节。","k":"latam","sub":"在有网络的地方，企业仍需要能负担的算力、合适的人才和落地条件。连接率无法代替采用率。","rel":["india","augw"],"publisher":"联合国拉美经委会","url":"https://www.cepal.org/en/pressreleases/ilia-2026-latin-america-and-caribbean-must-take-ownership-artificial-intelligence"},{"m":10,"d":26,"t":3,"h":"ChatGPT 的工作用途变得更分散","b":"OpenAI 在持续观测的 74 个国家中发现，排名前十的任务在已分类工作消息中的平均占比，从 2025 年一季度的 56.0% 降到今年三季度的 51.1%。","k":"octz","sub":"最常见任务的占比下降，说明工作消息分布更分散。它没有告诉我们这些任务的绝对使用量是否下降。","rel":["oct4","augai"],"publisher":"OpenAI","url":"https://openai.com/index/chatgpt-expanding-world-of-work/"},{"m":10,"d":27,"t":0,"h":"Genie 4 让生成的世界能被实时探索","b":"DeepMind 向受邀测试者开放研究预览。世界模型会根据人的操作连续生成环境，潜在用途包括给机器人和智能体提供可反复练习的模拟场景。","k":"octrobot","sub":"视频按时间播放，交互环境还要对操作作出反应。模拟世界能否稳定遵守物理规律，需要额外验证。","rel":["seed","robot"],"publisher":"DeepMind","url":"https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"},{"m":11,"d":11,"t":0,"h":"百度发布文心 5.5 Flash 预览版","b":"模型支持百万词元上下文。百度展示了从文字描述生成三维模型、编写程序和搭建游戏场景等任务，让长上下文进入具体的制作流程。","k":"bdu","sub":"把文字变成可用的三维资产，还需核对比例、几何结构和渲染成本。能生成第一版只是制作流程的开头。","rel":["deep","octrobot"],"publisher":"新华社","url":"https://www.news.cn/tech/20261111/183aa161e70b4942b622e10b5e3da605/c.html"},{"m":11,"d":11,"t":3,"h":"AlphaGenome 2 研究不同细胞怎样读懂 DNA","b":"DeepMind 公布新模型，用来预测 DNA 序列及其变化在特定人体细胞类型中的影响。研究人员可以据此筛选值得进一步验证的假设。","k":"novai","sub":"模型的预测帮助研究者安排验证顺序。一个候选假设仍需独立证据支持，不能直接当作临床结论。","rel":["science","junv"],"publisher":"DeepMind","url":"https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"},{"m":11,"d":17,"t":1,"h":"英伟达扩大与供应链伙伴的长期合作","b":"英伟达公布与多家制造商的产能安排，其中与 Amkor 的多年协议合计接近 30 亿美元。先进封装的扩产速度，也影响 AI 芯片何时能够交付。","k":"n","sub":"芯片从设计图走向数据中心，封装和测试也是必经环节。多年产能协议不能直接计作当年设备销售额。","rel":["rub","septE"],"publisher":"NVIDIA","url":"https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout"},{"m":11,"d":19,"t":1,"h":"Anthropic 登陆纳斯达克","b":"Claude 的开发商以 ANT 为股票代码开始交易，首次公开发行价为每股 83 美元。从 5 月私募融资到 11 月上市，算力支出与收入如何匹配成为公开市场的问题。","k":"ipo","sub":"发行价是首次公开发行时每股的价格。要评价后续表现，还需单独考察股价、经营现金流和持续投入。","rel":["mayai","comp"],"publisher":"Anthropic","url":"https://www.anthropic.com/news/ipo-close"},{"m":12,"d":2,"t":3,"h":"实时翻译走进普通耳机","b":"Google 发布 Gemini 4 Live Translate。手机连接普通耳机，就可在翻译应用中收听实时译文，涵盖 70 多种语言。","k":"dec2","sub":"覆盖多少种语言和能否听清带口音、夹杂噪声的对话是不同问题。延迟与准确率都关系到真实交流。","rel":["afro2","june8"],"publisher":"Google","url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"},{"m":12,"d":4,"t":3,"h":"阿里向全球研究者开放“百慕大”科研系统","b":"这套系统尝试把不同学科的知识放到同一个研究流程，应用方向包括运筹优化。科研人员可以据此提出和比较不同求解方案。","k":"dec3","sub":"同一道优化问题可以有多种可行解。科研系统的价值还取决于研究人员能否核验结果和复现实验。","rel":["science","novai"],"publisher":"新华社","url":"https://imgs.news.cn/tech/20261204/909d3ca211db4c76929e54f0d046b151/c.html"},{"m":12,"d":11,"t":0,"h":"GPT-6.3 Astra 进入开发者接口","b":"OpenAI 向开发者提供面向编程、分析和研究的 GPT-6.3 Astra。企业可以把这些能力接入自己的软件，并用实际任务评估可靠性和成本。","k":"d","sub":"版本更新后，最有用的测试往往是拿同一组真实工作样本，比较完成质量、等待时间和总成本。","rel":["sep9","octai"],"publisher":"OpenAI","url":"https://help.openai.com/en/articles/9624314-model-release-notes"},{"m":12,"d":15,"t":3,"h":"Claude 的使用记录也显示任务在扩散","b":"Anthropic 报告称，使用频率最高的 1% 任务所占对话份额，从 2024 年 10 月的约 32% 降到 2026 年 10 月的 26%。这能反映用途变化，无法直接推算岗位增减。","k":"oct4","sub":"这里统计的是不同任务所占的对话份额。与另一个平台比较时，应先看任务如何分类、观察期有多长。","rel":["octz","augai"],"publisher":"Anthropic","url":"https://www.anthropic.com/research/economic-index-data-release-december-2026"},{"m":12,"d":18,"t":4,"h":"中国发布人形机器人标准体系建设指南","b":"九部门提出到 2028 年完成至少 100 项关键标准的制定。年初舞台上令人惊叹的动作，走向量产时还得面对一致性和安全性要求。","k":"decend","sub":"指南列出的是未来的制定目标。要判断标准化进度，还要跟踪正式发布的标准和测试结果。","rel":["robot","aug2"],"publisher":"新华社","url":"https://imgs.news.cn/tech/20261218/cf1266e0f84c4f7eba994a9ae58e49e2/c.html"},{"m":12,"d":18,"t":4,"h":"Anthropic 宣布限制部分 AI 研发用途","b":"公司宣布，从下一款 Opus 模型起，将限制用它研究大语言模型预训练。争议由谁能使用 AI，进一步延伸到 AI 能否加速下一代 AI 的研发。","k":"decai","sub":"这是一家公司的后续产品安排，范围限定在特定研究用途。不能将其理解成行业通行的禁令。","rel":["junai","myth"],"publisher":"Anthropic","url":"https://www.anthropic.com/news/expanding-safeguards-ai-research"}], coast=[[-1545,-631,-501,-460,-424,1618],[-650,-600,-536,-480,-1477,-710,-325,1600],[-608,-602,-514,-434,-1475,-767,-295,1609],[-1633,-1601,-499,-437,-1558,-780,-359,1667],[-1581,-739,-331,1642],[-1483,-772,-291,1635],[-1465,-671,-206,1639],[-1378,-1101,-1003,-636,-166,1656],[-1223,-1192,-1253,-1244,-1141,-1138,-1030,-819,-813,-766,-745,-609,-164,1683],[-1036,-1023,-1009,-1001,-895,-888,-679,-610,-136,1702],[-1019,-1011,-750,-685,-672,-614,-113,680,715,1712],[-718,-686,-680,-618,45,107,111,690,729,1665],[-717,-693,-685,-627,308,692,745,1594],[-678,-644,334,350,414,696,784,1519,1539,1550],[-676,-656,459,609,633,663,811,1464],[-671,-642,508,575,875,887,1006,1059,1096,1170,1219,1366],[-651,-626,1025,1037,1350,1358],[-633,-620],[-594,-575],[],[],[],[],[],[],[],[],[-716,-651],[-735,-722,-708,-678,-717,-710],[-699,-685,-738,-705],[-611,-579,-752,-688],[-752,-691],[-755,-678],[689,693,-756,-672],[-752,-659],[-750,-669],[1666,1707,-747,-674],[1675,1712,-745,-655],[1692,1730,-731,-652],[1455,1480,1708,1734,-742,-736,-728,-641],[1451,1483,1716,1742,-740,-650],[1447,1453,1724,1729,1750,1764,-738,-623],[1746,1770,-736,-622],[1746,1782,1435,1436,1458,1467,-734,-598],[1747,1765,1777,1785,1404,1492,-735,-574],[1743,1750,1753,1758,1398,1500,-730,-568],[1735,1745,1391,1503,-727,-573],[1728,1733,1162,1185,1358,1360,1373,1379,1383,1508,196,201,-722,-580,-564,-558,-556,-546],[1150,1238,1351,1369,1378,1514,182,259,-718,-534],[1157,1249,1341,1521,180,282,-715,-525],[1157,1289,1319,1528,182,294,-715,-516],[1153,1531,176,303,-716,-506],[1150,1532,170,310,-714,-499],[1146,1535,165,322,-715,-490],[1141,1534,156,325,-710,-486],[1136,1531,151,328,-708,-486],[1135,1137,1142,1530,149,326,-707,-484],[439,472,1137,1524,146,343,-706,-475],[437,475,1135,1513,144,356,-704,-453],[433,478,1138,1508,144,355,-703,-419],[1656,1667,433,481,1141,1142,1148,1495,139,354,-701,-409],[1645,1654,439,485,1165,1488,133,349,-701,-407],[444,488,1205,1479,129,348,-702,-399],[442,492,1216,1463,124,360,-703,-397],[1773,1787,440,494,1223,1462,118,372,-714,-393],[1479,1786,443,498,1227,1232,1236,1383,1411,1456,117,393,-726,-391],[463,497,501,503,1243,1368,1414,1454,118,403,-744,-389],[1666,1669,475,502,1251,1283,1295,1354,1416,1451,121,407,-758,-389],[479,483,483,501,1298,1360,1415,1436,124,406,-764,-389],[489,497,1304,1367,1418,1435,131,406,-767,-382],[1326,1335,1420,1429,137,404,-773,-375],[1424,1426,1617,1624,137,405,-779,-368],[1194,1206,1598,1608,1615,1615,1236,1248,1475,1499,131,398,-784,-358],[1607,1611,1250,1267,1169,1187,1199,1221,1407,1434,1465,1485,131,394,-789,-351],[1586,1592,1095,1145,1379,1443,1452,1477,130,392,-795,-348],[1565,1568,1054,1087,1106,1120,1342,1343,1554,1559,1385,1470,126,393,-803,-349],[1343,1347,1547,1552,1484,1513,1381,1468,1046,1058,122,388,-810,-352],[1516,1523,1365,1457,1196,1204,1217,1219,1225,1232,1035,1058,117,392,-814,-373],[1268,1269,1307,1308,1524,1528,1328,1335,1341,1443,1195,1204,1211,1225,1023,1060,1147,1157,1161,1162,109,398,-808,-384],[1508,1515,1321,1344,1359,1415,1188,1206,1210,1222,1014,1059,1102,1165,99,402,-799,-420],[1319,1343,1373,1385,1192,1218,1008,1045,1101,1166,92,414,-808,-447],[1314,1340,1195,1203,1224,1233,1280,1284,1002,1036,1093,1175,88,422,-805,-486,-481,-471],[1199,1202,1276,1281,992,1036,1090,1175,93,431,-801,-507],[1208,1211,1245,1251,1275,1287,989,1026,1091,1186,93,443,-791,-500],[980,1005,1113,1180,96,458,1022,1040,-787,-506],[972,996,1131,1173,97,469,1013,1035,-776,-509],[961,984,1140,1181,88,477,1006,1034,-775,-517],[953,975,1151,1191,-95,-7,52,485,1003,1032,-774,-526],[1163,1177,1242,1256,802,813,-108,24,44,491,1002,1021,-774,-574],[1219,1225,1242,1258,1259,1265,798,817,-124,497,996,1007,-779,-585],[1227,1264,797,815,-131,501,773,779,982,985,987,1003,-830,-828,-822,-804,-783,-595],[1255,1262,800,809,1228,1232,1178,1184,-135,506,765,792,983,996,1048,1060,-838,-822,-802,-780,-762,-718,-712,-608],[-618,-609,1228,1239,1189,1193,1248,1250,-146,508,762,793,985,992,1047,1071,-858,-832,-756,-718,-714,-657,-646,-626],[1241,1241,1194,1195,1220,1231,1244,1250,1253,1257,-154,435,481,511,758,799,987,996,1031,1086,-859,-838,-742,-718,-706,-686],[1245,1255,1212,1213,-166,433,752,799,984,1000,1025,1092,-868,-836,-720,-712],[1205,1214,1226,1227,1232,1239,-168,424,432,456,748,803,984,1001,1009,1093,-887,-879,-874,-835],[1207,1222,1223,1230,-170,414,430,490,746,802,979,1091,-918,-832],[1200,1215,-170,401,426,513,740,801,977,1089,-929,-834],[1199,1201,1203,1222,-165,392,428,523,735,815,942,962,975,1081,-982,-887],[1204,1225,-163,388,423,553,733,825,945,1070,-1009,-883],[1206,1219,1219,1223,-672,-656,-783,-765,-742,-710,-705,-703,-687,-687,1094,1095,-162,381,415,565,731,838,943,1063,-1033,-945,-942,-881],[-728,-692,1086,1106,-1559,-1553,-163,373,410,578,728,848,936,1057,-1048,-962,-909,-875],[-1559,-1557,-773,-742,-163,371,401,578,728,866,928,1063,-1056,-968,-905,-874],[-1573,-1572,-786,-765,-762,-762,-170,371,392,590,701,723,727,870,921,1075,1098,1107,-1053,-973,-897,-868],[-1596,-1594,-844,-834,-819,-779,1206,1209,-166,367,390,598,693,905,918,1134,-1057,-978],[1202,1213,-162,355,387,590,688,1166,-1102,-1094,-1064,-978],[-780,-775,1205,1217,-155,355,377,518,541,569,673,1182,-1113,-1101,-1075,-977],[1214,1216,-148,347,371,506,508,516,552,563,606,631,666,1192,-1122,-1109,-1085,-974,-812,-804],[-773,-771,-145,341,364,502,562,565,572,1199,-1126,-1115,-1093,-973,-819,-801],[-134,336,358,494,530,1205,-1145,-1123,-1104,-974,-825,-802],[-116,330,333,344,347,486,513,1216,-1142,-1129,-1115,-967,-828,-805],[-103,325,327,347,349,481,506,1220,-1149,-1138,-1123,-950,-910,-900,-896,-893,-830,-810],[-96,488,491,1215,-1159,-1147,-1129,-895,-859,-814],[1304,1310,-98,164,200,278,297,318,322,323,343,1219,-1165,-1149,-1132,-814],[1304,1316,-94,153,201,232,348,1214,-1170,-806],[1324,1332,1342,1342,1295,1319,-87,113,352,1207,-1175,-792],[1338,1344,1309,1329,1351,1367,-68,102,357,1203,-1193,-777],[328,339,239,258,259,263,1324,1403,-62,-28,-21,109,359,1194,1264,1292,-1208,-760],[1361,1406,-61,-51,4,106,296,301,323,340,358,1207,1263,1295,-1218,-758],[135,153,1367,1368,1380,1410,-88,-16,92,102,215,228,273,504,539,1195,1198,1224,1266,1293,-1223,-763,-759,-759],[154,155,1394,1410,-88,-5,157,162,211,240,263,489,538,1179,1248,1286,-1231,-769,-769,-764,-761,-752],[84,92,94,97,1399,1419,-95,-2,159,171,203,233,265,493,533,1184,1214,1222,1253,1274,-1238,-754,-751,-746],[84,98,1399,1418,-90,2,150,167,178,185,195,226,231,243,263,265,270,500,527,1202,1219,1287,-1243,-740],[1404,1414,-88,21,133,167,194,289,314,373,408,492,528,528,544,1297,-1242,-729],[86,95,1399,1414,1427,1434,-90,30,114,148,189,279,416,482,526,1303,1308,1308,-1243,-708],[1402,1453,-90,38,59,67,104,138,169,280,402,475,513,1322,1324,1345,-1243,-705],[1416,1438,1450,1454,-14,84,93,125,152,287,388,471,505,1358,-1241,-683,-662,-643],[1418,1423,-13,123,137,142,143,296,329,364,367,473,513,1370,-1239,-664,-646,-612],[-636,-623,1420,1423,1434,1435,-14,305,324,350,382,490,532,1381,-1240,-644,-612,-603],[-555,-550,-541,-528,1420,1432,-25,389,391,1388,-1242,-1227,-1225,-706,-700,-649],[-589,-530,1420,1427,-45,1398,-1247,-1239,-1225,-694,-687,-649],[-628,-618,-1261,-1243,-583,-535,1420,1431,1436,1445,-18,1403,-1234,-681,-653,-650],[-1282,-1257,-577,-565,1422,1439,-57,-48,14,1405,-1253,-664,-631,-603],[-568,-557,1420,1435,-43,13,28,1406,1567,1571,-1277,-799,-799,-581],[-1316,-1312,1416,1432,-97,-69,-45,16,42,1414,1563,1583,-1279,-814,-788,-557],[-1327,-1320,1417,1431,-94,-60,-47,3,51,1412,1560,1600,-1292,-821,-788,-558],[1422,1427,-91,-59,-32,-3,87,109,120,132,154,1370,1388,1394,1557,1603,-1304,-824,-792,-571],[113,124,-50,-16,83,98,213,1359,1555,1618,-1633,-1617,-1312,-831,-781,-596],[-56,-29,81,108,127,160,211,1375,1557,1631,-1603,-1583,-1322,-877,-768,-615],[-1546,-1528,-60,-21,95,105,120,165,214,231,242,1392,1566,1632,-1585,-1564,-1336,-924,-914,-906,-766,-616],[-54,-34,67,79,114,167,244,1408,1586,1620,-1576,-1541,-1367,-929,-776,-677,-676,-626],[55,99,106,181,235,1442,1476,1487,1513,1549,1600,1632,-1620,-1538,-1517,-1514,-1392,-947,-781,-694,-658,-636],[-1674,-1657,52,185,225,253,287,1549,1617,1677,1696,1706,-1646,-1524,-1516,-1481,-1449,-946,-775,-696,-647,-645,-451,-433],[51,172,214,1564,1597,1617,1637,1727,-1656,-1508,-1505,-939,-779,-714,-489,-428],[-801,-793,-838,-829,53,176,213,1631,1643,1762,-1655,-929,-781,-751,-745,-732,-681,-663,-498,-426],[-1703,-1687,-856,-851,78,189,216,1790,-1628,-907,-718,-679,-671,-648,-511,-417],[-863,-816,-222,-155,100,210,233,358,371,1781,-1610,-883,-735,-652,-521,-407],[-861,-850,-850,-841,-222,-138,-1797,-1761,-1725,115,215,254,349,400,-1671,-870,-780,-673,-646,-636,-523,-401],[-237,-217,-192,-188,-171,-146,-1704,128,341,371,397,415,435,441,721,725,-1661,-1638,-1618,-860,-740,-680,-664,-621,-536,-356],[-771,-757,-1750,140,411,439,456,480,725,742,-1639,-874,-873,-814,-727,-639,-539,-335],[-763,-757,-1776,157,393,439,463,511,535,550,681,687,735,746,-1662,-1144,-1086,-1047,-985,-961,-946,-882,-861,-818,-738,-670,-531,-299],[179,303,347,606,649,682,726,738,1685,1706,-992,-958,-1636,-1383,-1358,-1189,-945,-905,-893,-891,-856,-814,-1162,-1157,-1149,-1023,-764,-670,-511,-252],[212,225,231,302,671,728,741,1598,-1622,-1476,-1283,-1272,-965,-916,-1153,-1146,-1135,-1017,-868,-681,-547,-260],[671,722,735,760,763,1297,1317,1517,-240,742,-1800,-1776,-1570,-1556,-964,-928,-1166,-1046,-892,-717,-1235,-1214,533,564,-531,-254,-251,-220],[687,728,749,756,774,800,810,1288,1393,1492,-1187,-1087,-1078,-1051,-902,-807,-797,-755,-1016,-966,-955,-940,-1256,-1198,524,555,-552,-242,-225,-223],[805,1190,1232,1280,-1156,-1147,-1076,-1074,-1064,-1048,-806,-767,-892,-865,-850,-814,-1013,-976,1418,1436,-960,-916,-1245,-1168,535,568,-556,-234],[864,1095,-1248,-1191,548,583,-568,-216],[886,1135,1462,1494,-965,-939,1371,1447,-1009,-980,-1177,-1060,562,615,-927,-800,-586,-199],[980,1133,-1026,-977,-1163,-1132,-1102,-1082,610,681,-937,-909,-1226,-1192,-810,-804,-691,-203],[1018,1052,-1200,-1163,143,174,-878,-797,-696,-189],[209,231,-983,-957,-1023,-1000,999,1038,127,188,-909,-907,-867,-762,-732,-197],[-1055,-1043,1012,1031,109,204,942,1000,-936,-864,-852,-758,-670,-191],[176,265,466,488,920,991,-966,-877,-869,-850,-829,-703,-678,-193],[956,961,-941,-923,-901,-666,-636,-230,-227,-126],[-877,-627,-514,-490,-469,-308],[-731,-724,-434,-430,-398,-247],[]];
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)], pad=i=>('0'+i).slice(-2), date=e=>pad(e.m)+'.'+pad(e.d)
 const icons={
+ star:'m12 2 3.1 6.6L22 9.5l-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 6.9-.9Z',
+ aim:'M12 4a8 8 0 1 1-.001 0M12 1v5m0 12v5M1 12h5m12 0h5M11 12h2',
+ pin:'M12 22s8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 8 12 8 12ZM12 7a3 3 0 1 0 .001 6A3 3 0 0 0 12 7',
+ grip:'M8 5h1m6 0h1M8 12h1m6 0h1M8 19h1m6 0h1',
  time:'M12 3a9 9 0 1 1-.001 0M12 7v5l4 2',
  chart:'M4 20V11M11 20V4M18 20v-6M2 20h20',
  game:'M6 6Q3 6 2 16q0 6 6-1h8q6 7 6 1Q21 6 18 6ZM6 10.5h4M8 8.5v4m7-1h.2M18 9h.2',
@@ -371,6 +554,7 @@ function source(e){return '<a class="link" href="'+e.url+'" target="_blank" rel=
 function related(e,tag=date(e)){return '<button class="rel" data-key="'+e.k+'"><small>'+tag+'</small><span>'+e.h+'</span>'+icon('right')+'</button>'}
 function go(v){
  view=v
+ if(v!=='home')toggleTour(false)
  $('jump').hidden=true
  for(const name of ['home','data','quiz'])$(name).hidden=name!==v
  all('[data-view]').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})
@@ -462,9 +646,12 @@ function playback(on){
 function showArticle(){
  const e=list[idx]
  elapsed=0;lastTime=performance.now()
- $('mode').textContent=film?'年度回顾  /  '+places[idx][1]:'事件档案  /  2026'
- $('filmstrip').innerHTML=film?picks.map((a,i)=>'<button aria-label="'+a.m+'月 '+a.h+'" class="'+(i<idx?'seen':i===idx?'playing':'')+'">'+pad(a.m)+'</button>').join(''):''
+ $('mode').textContent=film?'收藏回放':'事件档案  /  2026'
+ $('filmstrip').innerHTML=film?list.map((a,i)=>'<button aria-label="'+date(a)+' '+a.h+'" class="'+(i<idx?'seen':i===idx?'playing':'')+'">'+pad(i+1)+'</button>').join(''):''
+ starLabel($('starEntry'),e)
+ stamp(e)
  all('#filmstrip button').forEach((b,i)=>b.onclick=()=>{idx=i;showArticle()})
+ if(film)requestAnimationFrame(()=>{const playing=document.querySelector('#filmstrip .playing');if(playing)$('filmstrip').scrollLeft=playing.offsetLeft-$('filmstrip').clientWidth/2})
  $('article').style.setProperty('--t',colors[e.t])
  const here=places.find(p=>e.k===p[0])
  const nearby=here&&!film?places.filter(p=>p!==here&&Math.hypot(p[2]-here[2],p[3]-here[3])<16):[]
@@ -479,16 +666,17 @@ function showArticle(){
 }
 function openEvent(e,seq=stories,play=false){
  hint.hidden=true
+ toggleTour(false)
  list=seq;idx=seq.indexOf(e);run=film=play;speed=1
  showArticle()
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button[data-key]')
- if(!b)return
+ if(!b||b.closest('#pins'))return
  const e=byKey[b.dataset.key]
+ if($('library').open)$('library').close()
  openEvent(e,b.closest('#home')&&showing.includes(e)&&!b.closest('#pins')?showing:stories)
 })
-$('movie').onclick=()=>openEvent(picks[0],picks,true)
 $('random').onclick=()=>openEvent(stories[Math.floor(Math.random()*stories.length)])
 $('prev').onclick=()=>{if(idx>0){idx--;showArticle()}}
 $('next').onclick=()=>{if(idx<list.length-1){idx++;showArticle()}}
@@ -499,7 +687,7 @@ setInterval(()=>{
  const now=performance.now()
  elapsed+=Math.min(now-lastTime,300)*speed;lastTime=now
  document.querySelector('.playing').style.setProperty('--pct',Math.min(100,elapsed/160)+'%')
- if(elapsed>=16000){if(idx===11)playback(false);else $('next').click()}
+ if(elapsed>=16000){if(idx===list.length-1)playback(false);else $('next').click()}
 },70)
 document.addEventListener('visibilitychange',()=>lastTime=performance.now())
 detail.onkeydown=e=>{
@@ -507,16 +695,16 @@ detail.onkeydown=e=>{
  if(e.key==='ArrowRight')$('next').click()
  if(film&&e.code==='Space'&&[detail,detail.querySelector('.close')].includes(e.target)){e.preventDefault();$('pause').click()}
 }
-for(const dlg of [detail,share]){
+for(const dlg of [detail,share,$('library')]){
  dlg.querySelector('.close').onclick=()=>dlg.close()
  dlg.addEventListener('click',e=>{
   if(e.target!==dlg)return
   const r=dlg.getBoundingClientRect()
   if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)dlg.close()
  })
- dlg.onclose=()=>{run=false;$('toast').textContent='';hint.hidden=true}
+ dlg.onclose=()=>{if(dlg===detail)run=false;$('toast').textContent='';hint.hidden=true}
 }
-$('share').onclick=()=>share.showModal()
+$('share').onclick=()=>{toggleTour(false);share.showModal()}
 $('download').href=share.querySelector('img').src
 async function copyLink(url,dlg){
  let ok=false
@@ -534,7 +722,6 @@ $('copy').onclick=()=>copyLink($('url').value,share)
 $('copyEvent').onclick=()=>copyLink($('url').value+'#event-'+list[idx].k,detail)
 function deepLink(){const e=byKey[location.hash.replace(/^#event-/,'')];if(stories.includes(e))openEvent(e)}
 window.addEventListener('hashchange',deepLink)
-deepLink()
 const studies=[
  ['sepaf','国际议程','联大发言中，多少代表团提到 AI？','每点代表 1 个发言代表团',[128,194],'第 81 届联大一般性辩论中，约三分之二的发言代表团提及 AI。这个比例衡量议题关注度，无法推算各国 AI 采用率。'],
  ['ukv','安全评测','测试中，有多少次出现越权操作？','每点代表 1 次运行',[10,122],'英国 AI 安全研究所在特意放宽限制的实验中记录到 10 次越权，未发现实际损害。日常使用条件不同，不能套用这一比例。'],
@@ -608,16 +795,194 @@ $('jump').onclick=()=>$('explorer').scrollIntoView()
 addEventListener('scroll',()=>$('jump').hidden=view!=='home'||scrollY<900||scrollY+innerHeight>document.documentElement.scrollHeight-150,{passive:true})
 
 
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const routes=[['全球',...picks.keys()],['亚洲',1,3,6,11],['欧洲',2,5,7,10],['美洲',0,4,8,9]]
+const excerpts=[
+ '六款芯片一起换代。训练大模型时，数据能多快送到芯片上，和芯片能算多快一样重要。',
+ '92 个国家和国际组织支持《新德里宣言》。让更多人用得起算力、数据和模型，成为峰会焦点。',
+ '快速回答、深入推理和理解图像，三种能力放进同一个模型。开发者可以按任务调整推理投入。',
+ 'V4-Pro 和 V4-Flash 都支持百万词元上下文。窗口能装下多少，和能否抓住关键细节是两个问题。',
+ 'Gemini Spark 可以按照用户指示持续跟进事项。关掉聊天窗口，任务也能继续进行。',
+ '把 AI 用于卫生政策研究时，怎样验证一份综述的证据？世界卫生组织发布讨论文件。',
+ '29 个国家的代表签署协定，推动成立世界人工智能合作组织，讨论安全、公平与技术合作。',
+ '面对特定的人机交互和深度伪造内容，人们有权知情。具体披露要求随使用场景而变化。',
+ '194 个发言代表团中，128 个谈及人工智能。按联大主席的比较，四年前只有 5 个。',
+ '拉美 AI 指数显示，即使连上了互联网，算力容量、企业采用和国家战略执行仍有差距。',
+ 'AlphaGenome 2 尝试预测 DNA 变化对不同细胞的影响，帮助研究人员筛选值得验证的假设。',
+ '人形机器人从舞台走向量产，还要面对一致性和安全性要求。九部门提出到 2028 年完成至少 100 项关键标准。'
+]
+let persist=true
+function loadSet(key,items){
+ try{
+  const values=JSON.parse(localStorage.getItem('ai2026.'+key)||'[]')
+  return new Set(items.filter(e=>Array.isArray(values)&&values.includes(e.k)).map(e=>e.k))
+ }catch{persist=false;return new Set()}
+}
+const visits=loadSet('visited',picks),stars=loadSet('saved',stories)
+function saveSet(key,set){try{localStorage.setItem('ai2026.'+key,JSON.stringify([...set]))}catch{persist=false}}
+function stamp(e){
+ if(!picks.includes(e)||visits.has(e.k))return
+ visits.add(e.k);saveSet('visited',visits);paintPassport()
+}
+function paintPassport(){
+ $('passport').innerHTML=icon(visits.size===12?'check':'pin')+(visits.size===12?'已集齐 12 站':'已探索 '+visits.size+' / 12')
+ all('#stopLabels button').forEach(b=>b.classList.toggle('visited',visits.has(picks[+b.dataset.stop].k)))
+}
+function starLabel(button,e){
+ const on=stars.has(e.k)
+ button.setAttribute('aria-pressed',on)
+ button.innerHTML=icon('star')+(on?'已收藏':'收藏')
+}
+function starToggle(e){
+ if(stars.has(e.k))stars.delete(e.k);else stars.add(e.k)
+ saveSet('saved',stars)
+ starLabel($('starEntry'),e);starLabel($('starStop'),picks[current])
+ $('shelf').classList.toggle('hasStars',stars.size>0)
+}
+let route=0,sequence=routes[0].slice(1),current=0,ride=false,rideTime=0,rideRate=1,rideLast=0,flyTo=()=>{},visitTimer,railDown=false
+$('shelf').classList.toggle('hasStars',stars.size>0)
+$('starEntry').onclick=()=>starToggle(list[idx])
+$('starStop').onclick=()=>starToggle(picks[current])
+function library(){
+ toggleTour(false)
+ const favorites=stories.filter(e=>stars.has(e.k))
+ $('collection').innerHTML='<div class="booktitle"><strong>城市足迹 · '+visits.size+' / 12</strong><span>'+(visits.size===12?'全球巡游完成！':'点选城市继续探索')+'</span></div><div class="cities">'+places.map(([k,city],i)=>'<button class="'+(visits.has(k)?'stamped':'')+'"><small>'+pad(i+1)+' 月</small>'+city+(visits.has(k)?icon('check'):'')+'</button>').join('')+'</div><div class="booktitle"><strong>我的收藏 · '+favorites.length+'</strong>'+(favorites.length?'<button id="myPlay" class="bare">'+icon('play')+'按时间回放</button>':'')+'</div>'+(favorites.length?favorites.map(e=>related(e)).join(''):'<p>在首页或事件详情点星标，就能把感兴趣的事件放在这里，组成自己的年度回放。</p>')+'<p class="local">'+(persist?'足迹和收藏仅保存在当前浏览器。':'浏览器未开启本地存储，记录只在本次浏览期间保留。')+'</p>'
+ all('.cities button').forEach((b,i)=>b.onclick=()=>{$('library').close();go('home');setRoute(0,i)})
+ if($('myPlay'))$('myPlay').onclick=()=>{$('library').close();openEvent(favorites[0],favorites,true)}
+ $('library').showModal();$('library').scrollTop=0
+}
+$('passport').onclick=$('shelf').onclick=library
+function toggleTour(on){
+ ride=on;rideLast=performance.now()
+ $('movie').innerHTML=icon(on?'pause':'play')
+ $('movie').setAttribute('aria-label',on?'暂停巡游':'播放巡游')
+ $('movie').title=on?'暂停巡游':'播放巡游'
+ $('tourInfo').textContent=(on?'巡游中':'第')+' '+pad(sequence.indexOf(current)+1)+' / '+pad(sequence.length)+' 站'
+}
+function liveContent(i){
+ const e=picks[i]
+ return '<div class="placeInfo">'+icon('pin')+places[i][1]+'<span>'+date(e)+'</span><span class="tag">'+topics[e.t]+'</span></div><h2>'+e.h+'</h2><p>'+excerpts[i]+'</p>'
+}
+let sizedAt
+function sizeStory(){
+ const live=$('liveStory')
+ if(!live.offsetWidth)return
+ sizedAt=innerWidth
+ const probe=document.createElement('div')
+ probe.style.cssText='position:absolute;visibility:hidden;inset:0 0 auto;pointer-events:none'
+ probe.innerHTML=picks.map((_,i)=>'<div>'+liveContent(i)+'</div>').join('')
+ live.append(probe)
+ live.style.minHeight=Math.ceil(Math.max(...Array.from(probe.children,c=>c.getBoundingClientRect().height)))+'px'
+ probe.remove()
+}
+new ResizeObserver(sizeStory).observe(document.querySelector('.intro'))
+window.addEventListener('resize',sizeStory)
+sizeStory()
+document.fonts.ready.then(sizeStory)
+function land(i,manual=true){
+ if(innerWidth!==sizedAt)sizeStory()
+ if(manual)toggleTour(false)
+ current=i;rideTime=0
+ const e=picks[i],p=sequence.indexOf(i)
+ $('scrub').value=p
+ $('scrub').setAttribute('aria-valuetext',e.m+'月 '+places[i][1]+' '+e.h)
+ $('rail').style.setProperty('--done',100*p/(sequence.length-1)+'%')
+ $('liveStory').style.setProperty('--t',colors[e.t])
+ $('liveStory').innerHTML=liveContent(i)
+ all('#stopLabels button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.stop===i))
+ all('.signal').forEach(b=>b.classList.toggle('tracking',b.dataset.key===e.k))
+ starLabel($('starStop'),e)
+ toggleTour(ride)
+ $('movie').style.setProperty('--progress','0%')
+ if(!reduced.matches&&!railDown)$('liveStory').animate([{opacity:.55,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:270})
+ flyTo(i)
+ clearTimeout(visitTimer)
+ visitTimer=setTimeout(()=>{if(!railDown&&view==='home'&&!document.hidden&&!document.querySelector('dialog[open]'))stamp(e)},650)
+}
+function setRoute(r,first){
+ route=r;sequence=routes[r].slice(1)
+ all('#routes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===r))
+ $('scrub').max=sequence.length-1
+ $('stopLabels').innerHTML=sequence.map((i,n)=>'<button style="left:'+100*n/(sequence.length-1)+'%" data-stop="'+i+'" aria-label="'+(i+1)+'月 '+places[i][1]+'"><b>'+pad(i+1)+'<small>月</small></b><span>'+places[i][1]+'</span></button>').join('')
+ all('#stopLabels button').forEach(b=>b.onclick=()=>land(+b.dataset.stop))
+ paintPassport();land(first??sequence[0])
+}
+$('routes').innerHTML=routes.map(([n])=>'<button>'+n+'</button>').join('')
+all('#routes button').forEach((b,i)=>b.onclick=()=>setRoute(i))
+function stepStop(d){land(sequence[(sequence.indexOf(current)+d+sequence.length)%sequence.length])}
+$('scrub').oninput=ev=>land(sequence[+ev.target.value])
+$('scrub').onpointerdown=()=>{railDown=true;toggleTour(false)}
+window.addEventListener('pointerup',()=>{if(railDown){railDown=false;stamp(picks[current])}})
+window.addEventListener('pointercancel',()=>railDown=false)
+$('backStop').onclick=()=>stepStop(-1)
+$('forwardStop').onclick=()=>stepStop(1)
+$('aim').onclick=()=>flyTo(current)
+$('movie').onclick=()=>{if(!ride&&rideTime>=10000)land(sequence[0]);toggleTour(!ride)}
+$('rate').onclick=()=>{rideRate=rideRate===1?1.5:rideRate===1.5?2:1;$('rate').textContent=rideRate+'×'}
+$('readStop').onclick=()=>openEvent(picks[current],sequence.map(i=>picks[i]))
+$('liveStory').onclick=()=>$('readStop').click()
+document.addEventListener('keydown',ev=>{
+ if(view!=='home'||scrollY>400||ev.target.matches('input,textarea,select')||ev.metaKey||ev.ctrlKey||ev.altKey||document.querySelector('dialog[open]'))return
+ if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();stepStop(ev.key==='ArrowRight'?1:-1)}
+})
+function enableSwipe(el,advance){
+ let start=null,block=false
+ el.addEventListener('pointerdown',e=>{
+  block=false
+  if(!e.isPrimary||e.button!==0||e.target.closest('a,button'))return
+  start={x:e.clientX,y:e.clientY,id:e.pointerId}
+  el.setPointerCapture(e.pointerId)
+ })
+ el.addEventListener('pointermove',e=>{
+  if(!start||e.pointerId!==start.id||reduced.matches)return
+  const dx=e.clientX-start.x
+  if(Math.abs(dx)>8)el.style.translate=Math.max(-35,Math.min(35,dx*.25))+'px 0'
+ })
+ el.addEventListener('pointercancel',()=>{start=null;el.style.translate=''})
+ el.addEventListener('pointerup',e=>{
+  if(!start||e.pointerId!==start.id)return
+  el.style.translate=''
+  const dx=e.clientX-start.x,dy=e.clientY-start.y
+  start=null
+  if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.3){
+   block=true;advance(dx<0?1:-1)
+  }
+ })
+ el.addEventListener('click',ev=>{if(block&&ev.detail){ev.preventDefault();ev.stopImmediatePropagation();block=false}},true)
+}
+enableSwipe($('liveStory'),stepStop)
+enableSwipe($('article'),dir=>{
+ const dest=idx+dir
+ if(dest>=0&&dest<list.length){
+  idx=dest;showArticle()
+  if(!reduced.matches)$('article').animate([{transform:'translateX('+(dir*30)+'px)',opacity:.6},{transform:'none',opacity:1}],{duration:250})
+ }
+})
+setInterval(()=>{
+ const now=performance.now()
+ if(ride&&!document.hidden&&view==='home'&&!document.querySelector('dialog[open]')){
+  rideTime+=Math.min(now-rideLast,300)*rideRate
+  $('movie').style.setProperty('--progress',Math.min(100,rideTime/100)+'%')
+  if(rideTime>=10000){
+   const nxt=sequence.indexOf(current)+1
+   if(nxt===sequence.length)toggleTour(false);else land(sequence[nxt],false)
+  }
+ }
+ rideLast=now
+},70)
+setRoute(0)
+deepLink()
+
 ;(()=>{
 const canvas=$('world'),ctx=canvas.getContext('2d'),holder=$('space')
 const rad=Math.PI/180,tau=Math.PI*2,{cos,sin,sqrt,abs,min,max}=Math
-let W,H,R,X,Y,dpr,mobile,angle=78,tilt=22,clock=0,drag=false,velocity=0,x0,y0,t0,dirty=true,visible=true,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let W,H,R,X,Y,dpr,mobile,angle=-100,tilt=25,clock=0,drag=false,velocity=0,x0,y0,t0,dirty=true,visible=true,auto=!reduced.matches,flight=null,anchored=true
 function resize(){
  W=holder.clientWidth;H=holder.clientHeight;if(!W||!H)return
  dpr=min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr
- mobile=innerWidth<=580
- R=min(W*(mobile?.279:.31),H*(mobile?.366:.402))
- X=W*(mobile?.534:.512);Y=H*(mobile?.5:.485)
+ mobile=innerWidth<=700
+ R=min(W*(mobile?.277:.296),H*(mobile?.409:.411))
+ X=W*(mobile?.504:.54);Y=H*.49
  ctx.setTransform(dpr,0,0,dpr,X*dpr,Y*dpr);dirty=true
 }
 function xyz(lon,lat){
@@ -646,15 +1011,22 @@ const pins=places.map(([key,city,lon,lat],i)=>{
  const el=document.createElement('button'),e=byKey[key]
  el.className='pin';el.innerHTML='<b></b><span>'+city+' · '+date(e)+'</span>'
  el.setAttribute('aria-label',city+' '+date(e)+' '+e.h);el.dataset.key=key;$('pins').append(el)
+ el.onclick=()=>{if(current===i)$('readStop').click();else land(i)}
  return {pos:xyz(lon,lat),el,i}
 })
-const paths=pins.slice(1).map((p,i)=>{
- const a=pins[i].pos,b=p.pos,d=Math.acos(a.reduce((s,v,j)=>s+v*b[j],0))
+const routePaths=routes.map(([, ...ids])=>ids.slice(1).map((id,i)=>{
+ const a=pins[ids[i]].pos,b=pins[id].pos,d=Math.acos(a.reduce((s,v,j)=>s+v*b[j],0))
  return Array.from({length:81},(_,j)=>{
   const f=j/80,r=1+.14*min(1,d)*sin(f*Math.PI)
   return b.map((v,k)=>(v*sin(d*f)+a[k]*sin(d*(1-f)))/sin(d)*r)
  })
-})
+}))
+flyTo=i=>{
+ const [,city,lon,lat]=places[i],dest=lon+12
+ const dx=((dest-angle)%360+540)%360-180
+ flight={x:angle,y:tilt,dx,dy:lat-8-tilt,start:performance.now(),duration:reduced.matches?1:railDown?170:Math.min(990,460+Math.abs(dx)*3.7)}
+ velocity=0;anchored=true;dirty=true
+}
 function disk(x,y,r,color){
  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()
 }
@@ -741,7 +1113,7 @@ function paint(){
  disk(0,0,R,edge)
  ctx.lineWidth=1;ctx.strokeStyle='#7ce4ffac';ctx.stroke()
  glow(-.54*R,-.84*R,R*.29,'102,251,255',.48)
- paths.forEach((path,i)=>{
+ routePaths[route].forEach((path,i)=>{
   ctx.beginPath();let on=false
   const step=(i*9+Math.floor(clock*16))%81
   let dot
@@ -751,15 +1123,16 @@ function paint(){
    if(on)ctx.lineTo(x,y);else ctx.moveTo(x,y)
    on=true;if(j===step)dot=[x,y]
   })
-  ctx.strokeStyle=i%2?'#8afeea7a':'#79c2ff82';ctx.lineWidth=.9;ctx.stroke()
+  const leading=sequence[i+1]===current
+  ctx.strokeStyle=leading?'#ffa75bda':i%2?'#8afeea7a':'#79c2ff82';ctx.lineWidth=leading?1.7:.9;ctx.stroke()
   if(dot){glow(...dot,7,'85,241,255',.85);disk(...dot,1.3,'white')}
  })
  rings(true)
  const occupied=[]
- for(const i of [6,1,8,0,9,2,11,4,10,3,7,5]){
+ for(const i of [current,...sequence.filter(idx=>idx!==current)]){
   const {el,pos}=pins[i],[x,y,z]=project(pos)
-  if(z<.06||occupied.some(a=>Math.hypot(x-a[0],y-a[1])<(mobile?21:34))||mobile&&(x+X>W*.74||x+X<W*.235)){el.hidden=true;continue}
-  el.hidden=false;el.classList.toggle('hot',!occupied.length&&y+Y>56&&(!mobile||x+X<W*.65))
+  if(z<.06||occupied.some(a=>Math.hypot(x-a[0],y-a[1])<(mobile?24:34))||mobile&&(x+X>W*.74||x+X<W*.235)){el.hidden=true;continue}
+  el.hidden=false;el.classList.toggle('hot',i===current&&y+Y>(mobile?37:54))
   occupied.push([x,y]);el.style.left=X+x+'px';el.style.top=Y+y+'px'
   const phase=(clock*.55+i*.27)%1
   ctx.beginPath();ctx.arc(x,y,(mobile?5:7)+phase*(mobile?8:14),0,tau);ctx.strokeStyle='rgba(76,255,212,'+(.85*(1-phase))+')';ctx.lineWidth=1;ctx.stroke()
@@ -770,10 +1143,10 @@ function spin(){
  $('spin').setAttribute('aria-label',auto?'暂停地球转动':'开启地球转动')
  dirty=true
 }
-$('spin').onclick=()=>{auto=!auto;velocity=0;spin()}
+$('spin').onclick=()=>{auto=!auto;velocity=0;anchored=false;spin()}
 canvas.onpointerdown=e=>{
  if(e.button!==0)return
- drag=true;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;velocity=0;canvas.setPointerCapture(e.pointerId)
+ toggleTour(false);flight=null;anchored=false;drag=true;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;velocity=0;canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
  if(!drag)return
@@ -788,17 +1161,159 @@ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;dirty=true}
 let prev=0
 function frame(now){
  requestAnimationFrame(frame)
- if(!visible||!W||view!=='home'||document.hidden||detail.open||share.open)return
- if(!dirty&&(!auto||now-prev<33))return
+ if(!visible||!W||view!=='home'||document.hidden||detail.open||share.open||$('library').open)return
+ if(!dirty&&!flight&&(!auto||now-prev<33))return
  const dt=min(.07,(now-prev)/1000);prev=now
+ if(flight){
+  const t=min(1,max(0,(now-flight.start)/flight.duration)),ease=t*t*(3-2*t)
+  angle=flight.x+flight.dx*ease;tilt=flight.y+flight.dy*ease
+  if(t===1)flight=null
+ }
  if(auto){
   clock+=dt
-  if(!drag&&!$('pins').matches(':hover,:focus-within')){angle+=(velocity+1.34)*dt;velocity*=Math.exp(-dt*4.5)}
+  if(!drag&&!flight&&!$('pins').matches(':hover,:focus-within')){angle+=anchored?1.5*cos(clock*.32)*dt:(velocity+1.34)*dt;velocity*=Math.exp(-dt*4.5)}
  }
  paint();dirty=false
 }
+function updateRoute(){
+ pins.forEach(({el,i})=>el.hidden=!sequence.includes(i))
+}
+const move=flyTo
+flyTo=i=>{updateRoute();move(i)}
 resize();spin();requestAnimationFrame(frame)
 })()
+
+const guesses=[
+ ['194 个联大发言代表团中，有多少个提到 AI？',194,128,'个',1],
+ ['英国研究人员在特定的 122 次测试中，记录到几次越权？',122,10,'次',1],
+ ['2026 年三季度，ChatGPT 前十类工作任务在已分类工作消息中的平均占比是多少？',100,51.1,'%',.1],
+ ['2026 年 10 月，Claude 使用频率最高的 1% 任务占多少对话？',100,26,'%',1],
+ ['改进前，电网优化实验中找到可行解的比例是多少？',100,14,'%',1],
+ ['10 月，世贸组织对 2026 年全球货物贸易增速的预测是多少？',5,3.9,'%',.1]
+]
+let turn=0,order=[],estimateScore=0
+function guessStart(){
+ turn=0;estimateScore=0;order=mix(guesses.map((g,i)=>i));guessQuestion()
+}
+function guessQuestion(){
+ const index=order[turn],e=byKey[studies[index][0]], [prompt,limit,answer,unit,step]=guesses[index]
+ $('prediction').innerHTML='<div class="gamebar">估一估 · '+(turn+1)+' / 6 <strong>'+estimateScore+' 分</strong></div><h2>'+prompt+'</h2><output id="estimate" for="guess"></output><div class="meter"><input id="guess" type="range" min="0" max="'+limit+'" step="'+step+'" aria-label="我的估计"><span id="trueMarker" hidden></span></div><div class="gamebar"><span>0'+unit+'</span><span>'+limit+unit+'</span></div><div id="feedback" aria-live="polite"></div><button id="reveal" class="btn primary">揭晓答案 '+icon('right')+'</button>'
+ const slider=$('guess')
+ slider.oninput=()=>{
+  $('estimate').textContent=slider.value+unit
+  slider.style.setProperty('--fill',slider.value/limit*100+'%')
+ }
+ slider.oninput()
+ $('reveal').onclick=()=>{
+  slider.disabled=true
+  const diff=Math.abs(+slider.value-answer),points=Math.round(100*(1-diff/limit))
+  estimateScore+=points
+  $('trueMarker').hidden=false;$('trueMarker').style.left=100*answer/limit+'%'
+  $('feedback').innerHTML='<h3>公布值 '+answer+unit+'　<span>+'+points+' 分</span></h3><p>'+(diff<.0001?'完全猜中！':'相差 '+Number(diff.toFixed(1))+(unit==='%'?' 个百分点':unit)+'。')+studies[index][5]+'</p>'+source(e)
+  document.querySelector('#prediction strong').textContent=estimateScore+' 分'
+  turn++
+  $('reveal').textContent=turn===6?'再猜一轮':'下一题'
+  if(turn===6)$('feedback').insertAdjacentHTML('beforeend','<h3>本轮总分 '+estimateScore+' / 600</h3>')
+  $('reveal').onclick=()=>{if(turn===6)guessStart();else guessQuestion();$('prediction').scrollIntoView({block:'nearest'})}
+  $('reveal').scrollIntoView({block:'nearest'})
+ }
+ $('prediction').insertAdjacentHTML('beforeend','<p class="local">每题满分 100 分，按误差占滑块量程的比例扣分，四舍五入。</p>')
+}
+$('guessMode').onclick=()=>{
+ const on=$('prediction').hidden
+ $('prediction').hidden=!on
+ $('charts').hidden=$('summary').hidden=on
+ $('guessMode').innerHTML=icon(on?'chart':'game')+(on?'返回六组图表':'先猜数字，再看结果')
+ if(on)guessStart()
+}
+const defaultRules=$('rules').textContent
+function switchGame(test){
+ $('game').hidden=!test;$('orderGame').hidden=test
+ $('sortTab').setAttribute('aria-pressed',!test);$('testTab').setAttribute('aria-pressed',test)
+ $('rules').textContent=test?'每轮随机抽 5 题，答完可以重温相关事件。':defaultRules
+}
+$('sortTab').onclick=()=>switchGame(false)
+$('testTab').onclick=()=>switchGame(true)
+let cards=[],solution=[],graded=false,held=null
+const keyDate=e=>e.m*100+e.d
+function sortStart(){
+ const pool=mix(stories)
+ cards=[]
+ for(const e of pool){
+  if(cards.every(c=>c.m!==e.m))cards.push(e)
+  if(cards.length===5)break
+ }
+ solution=cards.slice().sort((a,b)=>keyDate(a)-keyDate(b))
+ if(cards.every((e,i)=>e===solution[i]))cards.reverse()
+ graded=false;showCards()
+}
+function showCards(){
+ const right=cards.filter((c,i)=>c===solution[i]).length
+ $('orderGame').innerHTML='<div class="gamebar"><span>从早到晚 ↓</span><button class="bare" id="newCards">'+icon('shuffle')+'换一组</button></div><div id="sortList"></div><div id="grade" role="status"></div><div class="sortActions"></div>'
+ $('newCards').onclick=sortStart
+ const root=$('sortList')
+ for(const [i,c] of cards.entries()){
+  const row=document.createElement('div'),correct=solution[i]===c
+  row.className='tile'+(graded?correct?' correct':' incorrect':'')
+  row.dataset.card=c.k
+  row.innerHTML='<span class="ordinal">'+pad(i+1)+'</span>'+(graded?'<button data-key="'+c.k+'" class="revisit"><small>'+date(c)+(correct?' · 位置正确':' · 应排第 '+(solution.indexOf(c)+1)+' 位')+'</small>'+c.h+'</button>'+icon(correct?'check':'x'):'<div class="handle">'+icon('grip')+'<span>'+c.h+'</span></div><div class="moveButtons"><button aria-label="上移 '+c.h+'" '+(i===0?'disabled':'')+'>'+icon('up')+'</button><button aria-label="下移 '+c.h+'" '+(i===4?'disabled':'')+'>'+icon('up')+'</button></div>')
+  root.append(row)
+  if(graded)continue
+  row.querySelectorAll('button').forEach((b,j)=>{
+   const shift=()=>{
+    if(!b.isConnected||b.disabled)return
+    const to=i+(j===0?-1:1);moveCard(i,to)
+    const bs=all('.tile')[to].querySelectorAll('button')
+    bs[bs[j].disabled?1-j:j].focus({preventScroll:true})
+   }
+   b.onclick=e=>{if(e.pointerType!=='touch'||e.detail===0)shift()}
+   b.onpointerup=e=>{if(e.pointerType==='touch'&&b.contains(document.elementFromPoint(e.clientX,e.clientY)))shift()}
+  })
+  row.querySelector('.handle').onpointerdown=ev=>{
+   if(held||ev.button!==0)return
+   const r=row.getBoundingClientRect()
+   held={row,i,pid:ev.pointerId,dy:ev.clientY-r.top,to:i,top:r.top}
+   root.setPointerCapture(ev.pointerId)
+   row.classList.add('held')
+   ev.preventDefault()
+  }
+ }
+ root.onpointermove=ev=>{
+  if(!held||held.pid!==ev.pointerId)return
+  const rows=all('.tile'),y=ev.clientY-held.dy, center=y+held.row.offsetHeight/2
+  held.row.style.transform='translateY('+(y-held.top)+'px) scale(1.02)'
+  let near=Infinity
+  rows.forEach((el,i)=>{
+   const mid=i===held.i?held.top+el.offsetHeight/2:el.getBoundingClientRect().top+el.offsetHeight/2
+   if(Math.abs(center-mid)<near){near=Math.abs(center-mid);held.to=i}
+  })
+  rows.forEach((el,i)=>el.classList.toggle('target',i===held.to&&i!==held.i))
+ }
+ root.onpointerup=ev=>{
+  if(!held||held.pid!==ev.pointerId)return
+  const {i,to}=held;held=null;moveCard(i,to)
+ }
+ root.onpointercancel=root.onlostpointercapture=()=>{if(held){held=null;showCards()}}
+ const actions=document.querySelector('.sortActions')
+ if(!graded){
+  actions.innerHTML='<button id="judge" class="btn primary">'+icon('check')+'确认顺序</button>'
+  $('judge').onclick=()=>{graded=true;showCards();$('grade').scrollIntoView({block:'nearest'})}
+ }else{
+  $('grade').innerHTML='<strong>'+right+' / 5</strong> '+(right===5?'全部归位！':'个位置正确。点击事件查看详情。')
+  actions.innerHTML='<button class="btn primary" id="redo">'+(right===5?'下一轮':'再排一次')+'</button>'+(right<5?'<button class="btn soft" id="ordered">看正确顺序</button>':'')
+  $('redo').onclick=()=>{if(right===5)sortStart();else{graded=false;showCards()}$('rules').scrollIntoView({block:'start'})}
+  if($('ordered'))$('ordered').onclick=()=>{
+   cards=solution.slice();showCards()
+   $('grade').textContent='以上是正确时间顺序。本轮答对 '+right+' 个位置。'
+   $('rules').scrollIntoView({block:'start'})
+  }
+ }
+}
+function moveCard(i,to){
+ const [c]=cards.splice(i,1);cards.splice(to,0,c);showCards()
+ if(!reduced.matches)all('.tile')[to].animate([{background:'#145653'},{background:'#0d1a2b'}],{duration:430})
+}
+sortStart()
 
 </script>
 </body>
