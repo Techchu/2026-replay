@@ -107,7 +107,8 @@ h2{font-weight:680;font-size:24px;letter-spacing:.02em}
 .signal:focus-visible .bead,.signal:hover .bead{transform:scale(1.6);box-shadow:0 0 12px var(--t)}
 .signal.off{opacity:.11;pointer-events:none}
 .signal.offmonth{opacity:.35}
-.signal{pointer-events:none}.signal:not(.off) .bead{pointer-events:auto}.signal .bead:after{content:"";position:absolute;inset:-4px}
+.rowscope,.signal{pointer-events:none}.signal:not(.off) .bead{pointer-events:auto}.signal .bead:after{content:"";position:absolute;inset:-4px}
+.cell{isolation:auto}.cell:after{pointer-events:none;z-index:0}.cell .monthBtn{position:relative}
 .transport{position:sticky;bottom:0;background:#0a1321;z-index:2}.dialogTop{position:sticky;top:0;background:#0c1829;z-index:2}
 .pin:hover,.pin:focus-visible{z-index:5}#pins:has(.pin:hover) .hot:not(:hover) span{display:none}
 #hoverNote{position:absolute;bottom:calc(100% - 12px);width:max-content;max-width:min(95%,350px);padding:11px 15px;font-size:14px;border-radius:11px;background:#12233a;border:1px solid #426585;box-shadow:0 13px 34px #0007;pointer-events:none;z-index:6}
@@ -389,6 +390,7 @@ function note(el,e){
  hint.style.left=Math.min(bounds.width-hint.offsetWidth-6,Math.max(5,el.getBoundingClientRect().left+el.offsetWidth/2-bounds.left-hint.offsetWidth/2))+'px'
 }
 function setupAxis(){
+ const prior=[]
  months.forEach((name,i)=>{
   const m=i+1,days=new Date(2026,m,0).getDate(),group=stories.filter(e=>e.m===m)
   const col=document.createElement('div')
@@ -396,12 +398,9 @@ function setupAxis(){
   col.innerHTML='<div class="rowscope"></div><button class="monthBtn" aria-label="筛选'+m+'月">'+pad(m)+'<small>月</small></button>'
   group.forEach((e,j)=>{
    const sig=document.createElement('button'),x=(e.d-.5)/days*100
-   let y=[57,32,45,20,65][e.t]
-   for(const a of col.querySelectorAll('.signal')){
-    if(Math.abs(x-Number(a.dataset.x))<19&&Math.abs(y-Number(a.dataset.y))<14){
-     y=[20,36,52,66].find(v=>[...col.querySelectorAll('.signal')].every(b=>Math.abs(x-Number(b.dataset.x))>18||Math.abs(v-Number(b.dataset.y))>=14))||y
-    }
-   }
+   const at=100*i+x, nearby=prior.filter(a=>at-a.at<26)
+   const y=[[50,34,66,18],[34,18,50,66],[50,66,34,18],[18,34,50,66],[66,50,34,18]][e.t].find(v=>nearby.every(a=>v!==a.y))||18
+   prior.push({at,y})
    sig.dataset.x=x;sig.dataset.y=y;sig.className='signal';sig.dataset.key=e.k
    sig.style.cssText='--t:'+colors[e.t]+';--x:'+x+'%;--v:'+y+'px'
    sig.setAttribute('aria-label',date(e)+' '+e.h);sig.innerHTML='<span class="bead"></span>'
