@@ -1,0 +1,2019 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2026 · 世界回放</title>
+<meta name="description" content="12 个月，60 个瞬间。从政治、经济、AI、人文和科学五条线索，回看 2026 年的中国与世界。">
+<meta property="og:title" content="2026 · 世界回放">
+<meta property="og:description" content="穿过 12 个月，重温 60 个年度瞬间。">
+<meta property="og:type" content="website">
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}
+html,body{margin:0;overflow:visible;height:auto}
+html>body{padding:clamp(12px,3.5vw,32px)!important;box-sizing:border-box;max-width:920px!important;margin:0 auto!important;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+@media(pointer:coarse){button.btn{min-height:44px}}
+</style></head><body><div id="replay26" lang="zh-CN">
+<style>
+#replay26{container-type:inline-size;--tone:var(--viz-series-1);--ink:color-mix(in srgb,var(--foreground) 77%,var(--background));--soft:color-mix(in srgb,var(--foreground) 62%,var(--background));--line:color-mix(in srgb,var(--foreground) 13%,transparent);--mono:ui-monospace,Consolas,monospace;color:var(--foreground);overflow-wrap:anywhere}
+#replay26 .sleeve{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--tone) 17%,transparent),transparent 65%),linear-gradient(113deg,color-mix(in srgb,var(--tone) 7%,var(--background)),var(--background) 60%,color-mix(in srgb,var(--viz-series-5) 9%,var(--background)))}
+#replay26 .sleeve:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--line) .7px,transparent .85px) 0 0/14px 14px;mask-image:linear-gradient(90deg,transparent 15%,currentColor)}
+#replay26 .track{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(218px,36cqw,300px);width:59%;padding:22px 0 22px clamp(16px,4.2cqw,38px)}
+#replay26 .edition{display:flex;align-items:center;gap:8px;font:600 11px var(--mono);letter-spacing:.13em;color:var(--ink)}
+#replay26 .edition:before{content:"";width:24px;height:12px;transform:skewX(-24deg);background:repeating-linear-gradient(90deg,var(--tone) 0 3px,transparent 3px 5px)}
+#replay26 .number{font:900 clamp(64px,14.4cqw,121px)/1 Arial,sans-serif;letter-spacing:-.085em;margin:7px 0 3px -.04em;font-variant-numeric:lining-nums;background:linear-gradient(120deg,var(--foreground) 18%,color-mix(in srgb,var(--tone) 72%,var(--foreground)));background-clip:text;color:transparent}
+#replay26 .number small{font:700 .34em/1 system-ui;letter-spacing:0;margin-left:.23em}
+#replay26 h1{font-size:clamp(21px,4.2cqw,35px);font-weight:750;line-height:1.22;letter-spacing:-.03em;text-wrap:balance}
+#replay26 .catch{color:var(--ink);margin-top:12px;font-size:clamp(12px,1.85cqw,15px);line-height:1.6;text-wrap:pretty}
+#replay26 canvas{position:absolute;right:0;top:0;width:51%;height:100%;z-index:-1}
+#replay26 .deck{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:14px 0 9px}
+#replay26 .part{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#replay26 .counter{font:500 12px var(--mono);color:var(--soft);letter-spacing:.04em}
+#replay26 .spool{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:5px}
+#replay26 .slot{display:grid;justify-items:center;align-items:end;gap:3px;min-width:0;position:relative}
+#replay26 .beads{height:68px;width:100%;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:3px;padding-bottom:6px}
+#replay26 .beads:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--line)}
+#replay26 .slot.on{background:linear-gradient(transparent,color-mix(in srgb,var(--tone) 9%,transparent));border-radius:10px}
+#replay26 .slot.on .beads:after{height:2px;background:var(--tone)}
+#replay26 .slot:not(.on):hover .beads{transform:translateY(-3px)}
+#replay26 .mark{display:inline-block;width:8px;height:8px;flex:none;background:var(--hue);border-radius:50%}
+#replay26 .beads .mark{width:6px;height:6px}
+#replay26 .type1{border-radius:1px}
+#replay26 .type2{border-radius:1px;transform:rotate(45deg) scale(.88)}
+#replay26 .type3{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#replay26 .type4{border-radius:0;clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
+#replay26 .muted-bead{opacity:.15}
+#replay26 .legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:15px 0 12px}
+#replay26 .legend .btn[aria-pressed=true]{background:color-mix(in srgb,var(--hue) 13%,transparent);border-color:var(--hue)}
+#replay26 .eyebrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding:14px 0 5px;border-top:1px solid var(--line)}
+#replay26 h2{font-size:1.15em;font-weight:650;line-height:1.5}
+#replay26 .meta{font-size:12px;color:var(--soft)}
+#replay26 .moment{display:grid;grid-template-columns:62px minmax(0,1fr);gap:23px;position:relative;padding:12px 0 12px 2px}
+#replay26 .stamp{font:600 14px/1.55 var(--mono);text-align:right;position:relative;white-space:nowrap}
+#replay26 .stamp .mark{position:absolute;top:7px;right:-16px}
+#replay26 .moment:not(:last-child):before{content:"";width:1px;position:absolute;background:var(--line);top:30px;bottom:-16px;left:75.5px}
+#replay26 .word{font:500 12px/1.7 system-ui;display:block;color:var(--soft)}
+#replay26 .copy{padding-left:8px}
+#replay26 h3{font-size:1.06em;font-weight:650;line-height:1.45;text-wrap:pretty}
+#replay26 .bodytext{line-height:1.72;margin-top:3px;color:var(--ink);font-size:1em;text-wrap:pretty}
+#replay26 .src{font-size:12px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;display:inline-block;margin-left:.45em}
+#replay26 .src:hover{color:var(--foreground)}
+#replay26 .note{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:5px;color:var(--soft);font-size:12px}
+#replay26 .fade{animation:r26show .36s ease-out}
+@keyframes r26show{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+@container(max-width:580px){
+ #replay26 .spool{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #replay26 .beads{height:36px;display:grid;grid-template-columns:repeat(3,6px);justify-content:center;align-content:end;gap:3px}
+ #replay26 .track{min-height:200px;width:61%;padding-block:16px}
+ #replay26 .catch{max-width:88%;margin-top:8px}
+ #replay26 .edition{font-size:10px;letter-spacing:.07em}
+ #replay26 .deck{margin:10px 0 4px}
+ #replay26 .counter{display:none}
+ #replay26 .moment{grid-template-columns:46px minmax(0,1fr);gap:17px}
+ #replay26 .moment:not(:last-child):before{left:59.5px}
+ #replay26 .stamp{font-size:13px}
+ #replay26 h1{font-size:clamp(18px,4.7cqw,24px)}
+ #replay26 .legend{margin-block:10px}
+}
+@container(max-width:390px){
+ #replay26 .track{padding-left:12px;min-height:190px}
+ #replay26 .number{font-size:17cqw}
+ #replay26 .edition:before{width:15px}
+ #replay26 .edition{letter-spacing:0}
+ #replay26 .catch{max-width:94%}
+ #replay26 .spool{row-gap:0}
+}
+@media(prefers-reduced-motion:reduce){#replay26 .fade{animation:none}}
+</style>
+<section class="sleeve">
+ <canvas aria-hidden="true"></canvas>
+ <div class="track">
+  <div class="edition"></div>
+  <div class="number" aria-hidden="true"></div>
+  <h1></h1>
+  <div class="catch"></div>
+ </div>
+</section>
+<div class="deck">
+ <div class="part">
+  <button type="button" class="btn" id="r26home">全年</button>
+  <button type="button" class="btn btn-primary" id="r26play">▶︎ 回放</button>
+ </div>
+ <span class="counter"></span>
+ <div class="part">
+  <button type="button" class="btn" id="r26prev">上月</button>
+  <button type="button" class="btn" id="r26next">下月</button>
+ </div>
+</div>
+<div class="spool" role="group" aria-label="2026 年时间轴，每个符号代表一条入选事件"></div>
+<div class="legend" role="group" aria-label="年度主题"></div>
+<div class="eyebrow" aria-live="polite"><h2></h2><div class="part"><span class="meta"></span><span class="tail"></span></div></div>
+<div class="stories"></div>
+<div class="note"><span>截至 2026 年 12 月 31 日 · 日期按当地时间或报告发布日期</span><span>中国与世界 · 年度选编</span></div>
+</div>
+<script>
+(()=>{
+async function remember(data){try{sessionStorage.setItem('world26',JSON.stringify(data))}catch{}}
+function recall(){try{return JSON.parse(sessionStorage.getItem('world26'))}catch{return null}}
+const root=document.getElementById('replay26'), $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const rows=[[1,3,0,"美军在加拉加斯抓走马杜罗","美国对委内瑞拉发动军事行动，将时任总统马杜罗及其妻子带往美国。行动的合法性引发国际争议。","time"],[1,17,4,"公海保护有了新规则","联合国《公海生物多样性协定》生效。划设海洋保护区、评估开发活动的环境影响，都有了跨国合作的法律框架。","sea3"],[1,27,1,"印度与欧盟谈妥自贸协定","双方在峰会上完成政治层面的谈判。这条贸易通道每年涉及约 1,800 亿欧元，协定还须经过签署和批准程序。","trade"],[1,29,2,"聊天窗口里，住进一只“小龙虾”","开源项目 OpenClaw 公布新名字。用户可以在自己的电脑上运行智能体，从常用聊天软件给它派活。","claw"],[2,12,2,"一段声音也能当电影分镜的起点","字节跳动公布 Seedance 2.0。创作者可把文本、图片、音频和视频混合输入，让模型参考镜头运动和节奏生成画面。","seed"],[2,16,2,"春晚的机器人耍起醉拳","除夕夜，宇树人形机器人在《武BOT》中与少年对棍、蹬墙、翻跟头。它们依靠机载传感器判断位置，随时调整队形。","robot"],[2,20,1,"美国最高法院划定关税权限","最高法院以 6 比 3 裁定，《国际紧急经济权力法》没有授权总统征收关税。判决针对的是这项特定法律依据。","feb2"],[2,22,3,"冲上雪墙，包揽金银","米兰冬奥会最后一天，谷爱凌、李方慧包揽自由式滑雪女子 U 型场地前两名。中国队共获 5 金、4 银、6 铜。","winter"],[2,24,0,"俄乌全面战争已持续四年","联合国驻乌克兰团队估计，约 370 万人在国内流离失所，近 600 万人赴海外避难。战线之外，住房、供电和取暖仍是日常难题。","uk"],[2,28,0,"美以袭击伊朗，战事波及海湾","美国和以色列对伊朗发动打击，伊朗最高领袖哈梅内伊身亡。伊朗随后反击，霍尔木兹海峡航运受阻。","china"],[3,5,2,"AI 开始自己点鼠标、填表格","OpenAI 发布 GPT-5.4。模型可以根据屏幕截图操作键盘和鼠标，跨软件处理任务。结果能否核对、误操作能否撤销，变得更重要。","marai"],[3,11,1,"32 国同意动用 4 亿桶应急石油","中东冲突扰乱供应。国际能源署成员国同意向市场提供创纪录规模的应急储备，试图填补原油运输受阻留下的缺口。","iea"],[3,12,1,"中国批准“十五五”规划纲要","全国人大表决批准 2026—2030 年发展规划。扩大内需、科技创新与改善民生进入同一份五年安排。","plan2"],[3,15,3,"《一战再战》获奥斯卡最佳影片","保罗·托马斯·安德森的《一战再战》在第 98 届奥斯卡拿下最佳影片。一个父亲寻找女儿的故事，串起两代人的政治记忆。","osc"],[4,6,4,"四名宇航员从月背看地球","“阿耳忒弥斯 2 号”载人飞掠月球，最远距地球约 40.7 万公里，刷新人类飞行距离纪录。4 月 10 日，飞船在太平洋溅落。","astro"],[4,12,0,"匈牙利选民改写议会版图","毛焦尔·彼得领导的蒂萨党赢得国会选举。它在布达佩斯以外的乡村也争取到选票，结束欧尔班阵营连续 16 年执政。","hung"],[4,24,2,"DeepSeek 开放 V4 预览版权重","Pro 和 Flash 两款模型支持百万词元上下文。面对整套文档或代码库，开发者可以一次放入更多材料。","deep"],[4,26,3,"马拉松正式比赛首次跑进两小时","伦敦街头，肯尼亚选手萨维以 1 小时 59 分 30 秒夺冠。亚军凯杰勒查也冲破两小时，成绩是 1 小时 59 分 41 秒。","apr"],[5,1,1,"中国零关税举措覆盖 53 个非洲建交国","新增安排覆盖 20 个此前未享受这一待遇的非洲建交国。对关税配额产品，零税率适用于配额以内的部分。","africa"],[5,14,0,"中美元首在北京会谈","习近平与到访的特朗普在北京会谈。双方提出构建“中美建设性战略稳定关系”，经贸合作与管控分歧同在议程上。","may"],[5,19,2,"谷歌推出能在后台工作的助手","Google 在开发者大会介绍 Gemini Spark，让助手持续跟进用户交办的任务。一次对话结束后，工作还可以继续。","goo"],[5,19,3,"一桌饭菜，写出一段殖民历史","杨双子的《台湾漫游录》与译者金翎（Lin King）获国际布克奖。小说借两名女性在 1930 年代的美食之旅，写语言、阶级和亲密关系。","book"],[5,23,3,"《峡湾》摘下戛纳金棕榈","罗马尼亚导演克里斯蒂安·蒙久第二次赢得金棕榈。影片讲述一对来自罗马尼亚和挪威的夫妻搬到乡下后与邻里之间的故事。","cannes2"],[6,9,2,"同一个问题，由哪个模型回答？","Anthropic 发布 Claude Fable 5。部分敏感请求会交由另一款模型处理，公司也承认这套保护措施有时会误判正常请求。","junai"],[6,11,1,"世界银行下调多地增长预期","世界银行预计，2026 年全球增长将从上年的 2.9% 降至 2.5%。能源涨价、通胀和借贷成本是这次年中预测的关键变量。","june"],[6,11,3,"48 支球队的世界杯开场","墨西哥在墨西哥城以 2 比 0 战胜南非。加拿大、墨西哥和美国共同举办的这届世界杯，赛程扩展到 16 座城市、104 场比赛。","cup"],[6,24,4,"委内瑞拉沿海接连强震","加勒比板块与南美板块交界附近接连发生两次强震，其中一次震级达 7.5。人口密集的首都圈也受到冲击。","quake2"],[7,15,2,"AI 陪伴服务要提醒使用时长","中国《人工智能拟人化互动服务管理暂行办法》施行。服务商须提供未成年人模式，连续使用每超过两小时还要提醒用户。","chinaai"],[7,16,1,"中国上半年 GDP 同比增长 4.7%","国家统计局初步核算，上半年国内生产总值约 69.57 万亿元。分行业看，制造业增加值增长 5.5%，建筑业下降 4.0%。","jul"],[7,16,2,"29 国在上海签署 AI 合作协定","各国代表签署成立世界人工智能合作组织的协定。人工智能安全、技术合作和各国如何共享发展成果进入政府间议程。","waic"],[7,19,3,"第 106 分钟，西班牙打破僵局","费兰·托雷斯在加时赛打进决赛唯一进球。西班牙以 1 比 0 击败阿根廷，第二次捧起男足世界杯。","fifa"],[7,25,3,"景德镇的窑火进入世界遗产名录","从高岭瓷土矿、窑柴产区到镇区生产中心，五处遗存连在一起，记录了一件瓷器从山林、矿坑走向窑炉的全过程。","july2"],[8,2,2,"欧盟开始实施 AI 透明度条款","《人工智能法》第 50 条开始适用。聊天机器人身份提示、特定深度伪造内容披露等有了具体要求，部分旧系统设有过渡安排。","eu"],[8,12,4,"月影从北极附近扫到西班牙","日全食带经过格陵兰、冰岛和西班牙等地。短暂的全食阶段，月球遮住太阳明亮的表面，平日难见的日冕显现。","aug"],[8,19,1,"宇树科技登陆科创板","人形机器人和四足机器人厂商宇树科技在上交所上市。投资者终于可以透过一家上市公司的财报，持续跟踪机器人的商业化进度。","aug2"],[8,26,4,"从山坡到口岸，只有六七分钟","尼泊尔境内发生冰岩崩，泥石流沿山谷高速推进约 22 公里，直抵吉隆口岸。留给下游人员的避险时间只有几分钟。","aug3"],[9,3,2,"GPT-6 Astra 亮相","OpenAI 发布新一代模型，重点改进编程、研究和多步骤电脑操作。当系统察觉智能体可能误解指令时，可以先暂停，等人来检查。","sep9"],[9,12,3,"《陌生女人》获威尼斯金狮奖","第 83 届威尼斯电影节闭幕。丹麦导演梅·图基获得最佳影片金狮奖，韩国导演李沧东的《可能的爱情》获评审团大奖。","sept3"],[9,13,1,"服务贸易走到展台前","北京服贸会闭幕。90 个国家、地区和国际组织设展办会，超过 1,830 家企业线下参展，展示跨境交易中看不见的服务。","sept5"],[9,19,3,"父子两代运动员点燃亚运圣火","爱知·名古屋亚运会开幕。链球运动员室伏重信、室伏广治父子共同点火。中国代表团中有 548 名运动员第一次参加亚运会。","sep2"],[9,28,0,"联大讲坛上，128 个代表团谈到 AI","第 81 届联大一般性辩论闭幕。194 个发言代表团中，128 个谈到人工智能。四年前，提到这个话题的只有 5 个。","sepaf"],[9,29,2,"中国生成式 AI 用户超过 7 亿","中国互联网络信息中心发布报告，测算截至上半年生成式 AI 普及率已超过 50%。问答仍是受访用户最常用的功能。","gen2"],[9,29,2,"OpenAI 发布常驻智能体 dots","用户可以让智能体长期跟进任务，等到出现新进展再回来汇报。年初开源社区的尝试，到了秋天也出现在大型平台上。","sepAI"],[10,8,3,"安妮·卡森获诺贝尔文学奖","这位加拿大作家擅长把古希腊神话写进当代生活。在诗体小说《红的自传》里，神话中的怪物成了一个敏感的少年。","nob"],[10,8,1,"AI 硬件与国际旅行走出两条曲线","世贸组织把全年货物贸易增速预测从 1.9% 调高到 3.9%，把服务贸易从 4.8% 调低到 3.3%。前者受益于 AI 投资，后者受到中东战事冲击。","septE"],[10,13,1,"IMF 预计全球增长 3.1%","国际货币基金组织预计 2026 年全球总体通胀率为 4.7%。各机构的全球增长加权方式和预测时点不同，不能把它与世行 6 月预测直接相减。","imf"],[10,20,1,"中国三季度增速回升","按不变价计算，三季度 GDP 同比增长 4.5%，比二季度高 0.2 个百分点。前三季度累计增长 4.6%。","oct"],[10,25,0,"巴西总统卢拉赢得连任","巴西总统选举进入第二轮，劳工党候选人卢拉击败自由党候选人弗拉维奥·博索纳罗，赢得新的四年任期。","oct2"],[10,31,3,"奥林匹克赛事首次落地非洲","达喀尔夏季青奥会开幕。来自 204 个国家和地区奥委会的代表与青年难民代表队走进塞内加尔的开幕式现场。","dakar"],[11,3,0,"美国中期选举改变国会格局","民主党赢得参众两院多数。按年底统计，新一届众议院席位为 260 比 175，参议院为 56 比 44，权力交接在次年 1 月。","time"],[11,19,0,"中俄美元首在深圳会晤","亚太经合组织领导人非正式会议期间，习近平、普京与特朗普举行三方会晤，发表《和平宣言》。同城的 APEC 会议形成《深圳展望》。","china"],[11,19,1,"Claude 的开发商在纳斯达克上市","Anthropic 以 ANT 为股票代码开始交易，公开发行价为每股 83 美元。训练成本与订阅收入如何平衡，成为公开市场的问题。","ipo"],[11,22,4,"气候大会留下未决议题","安塔利亚 COP31 闭幕。各方未能就主席国牵头的两项决定达成共识，但一些国家仍提出加快电气化的行动承诺。","nov"],[11,25,4,"神舟二十四号把国际乘组送上太空","中国载人航天任务首次有外籍航天员参加。巴基斯坦航天员穆罕默德·齐尚·阿里与汤洪波、武毅一同从酒泉出发。","nov2"],[12,2,2,"一副耳机，实时听懂另一种语言","Google 发布 Gemini 4 Live Translate。用户可以把普通耳机接上手机，在翻译应用里收听实时译文，支持超过 70 种语言。","dec2"],[12,3,4,"厄尔尼诺强度刷新现代纪录","世界气象组织确认，这次事件是自 1950 年有现代记录以来最强的一次。赤道太平洋异常增暖，改变了许多地区的降雨分布。","dec"],[12,9,1,"欧盟理事会批准签署对印自贸协定","从 1 月谈妥到 12 月获准签署，历时近一年。贸易协定从谈判桌走到海关税表，还要经过多道程序。","trade"],[12,14,3,"加沙的孩子回到临时课堂","联合国儿童基金会年度回顾显示，超过 200 个临时学习中心让 36 万名儿童重返课堂。阿拉伯语和数学是补课重点。","gaza"],[12,28,0,"美国空袭古巴，古巴宣布断交","美军打击哈瓦那的军事设施。古巴否认对美国构成军事威胁，并宣布与美国断绝外交关系。","time"],[12,30,3,"中国银幕上的普通人","截至这一天，中国全年电影票房超过 339 亿元，票房榜前三均为现实题材。从《给阿嬷的情书》到《欢迎来龙餐馆》，家庭与生计成为主角。","dec5"]],links={"time":"https://time.com/article/2026/12/30/2026-news-moments-defining/","sea3":"https://www.un.org/bbnjagreement/zh","trade":"https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/","claw":"https://openclaw.ai/blog/introducing-openclaw/","seed":"https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0","robot":"https://www.news.cn/20260217/ab60346d42d6404488c3c0bd67753acc/c.html","feb2":"https://www.scotusblog.com/cases/trump-v-v-o-s-selections/","winter":"https://www.xinhuanet.com/20260222/6eec605f25c14f07a8be6625901e1355/c.html","uk":"https://ukraine.un.org/en/310559-after-four-years-relentless-attacks-ukrainian-people-remain-determined-build-better-future","china":"https://www.xinhuanet.com/photo/20261230/c36a08b50fef407585454602692f843b/c.html","marai":"https://openai.com/index/introducing-gpt-5-4/","iea":"https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict","plan2":"https://www.xinhuanet.com/politics/20260312/e983564b88bc4bf8adea7f8f218a64fe/c.html","osc":"https://www.oscars.org/oscars/ceremonies/2026","astro":"https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/","hung":"https://www.xinhuanet.com/20260413/e094265f00d74a75adddf5ef9358d60a/c.html","deep":"https://api-docs.deepseek.com/news/news260424/","apr":"https://www.worldathletics.org/en/news/sawe-two-hour-assefa-world-record-london-marathon","africa":"https://gss.mof.gov.cn/gzdt/zhengcejiedu/202604/t20260428_3988618.htm","may":"https://www.fmprc.gov.cn/web/wjdt_674879/gjldrhd_674881/202605/t20260514_11910264.shtml","goo":"https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/","book":"https://thebookerprizes.com/the-booker-library/prize-years/international/2026","cannes2":"https://www.news.cn/20260524/3d735318863b4fd695dc42d87ca845a6/c.html","junai":"https://www.anthropic.com/news/claude-fable-5-mythos-5","june":"https://www.worldbank.org/en/news/press-release/2026/06/11/global-economic-prospects-june-2026-press-release","cup":"https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums","quake2":"https://earthquake.usgs.gov/earthquakes/eventpage/us6000t7zp/","chinaai":"https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm","jul":"https://www.stats.gov.cn/sj/zxfbhjd/202607/t20260716_1964142.html","waic":"https://www.news.cn/politics/leaders/20260716/8a9a63da84fb42779e9bd3357a7a38bd/c.html","fifa":"https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey","july2":"https://www.news.cn/politics/20260725/86d3cb27e88a41318781d121072848f3/c.html","eu":"https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act","aug":"https://www.nasa.gov/image-article/2026-total-solar-eclipse-in-spain/","aug2":"https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml","aug3":"https://www.news.cn/20260905/6a3f56d150ee4f5b98724d024f7cc28b/c.html","sep9":"https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-release-notes","sept3":"https://www.news.cn/world/20260913/bdab1127abea4908bb265000099835e1/c.html","sept5":"https://www.news.cn/fortune/20260913/b253bbc1aee9417486be9d4b91863e3e/c.html","sep2":"https://www.news.cn/20260919/f24dcd2df3424a4898d9ce147be861d3/c.html","sepaf":"https://www.news.cn/20260929/6a18f504de5e4243bbc649ff4583f215/c.html","gen2":"https://www.news.cn/tech/20260929/4e380491b6fd45778bac20f63c84c6ad/c.html","sepAI":"https://openai.com/index/introducing-dots/","nob":"https://app.xinhuanet.com/news/article.html?articleId=20261008743555d124ac4666a1b078bdc1fd7543","septE":"https://www.news.cn/20261008/70a008c72ec84a1fa2bc5eaf8f732b5f/c.html","imf":"https://www.imf.org/en/Publications/WEO/Issues/2026/10/13/world-economic-outlook-october-2026","oct":"https://www.stats.gov.cn/sj/zxfb/202610/t20261020_1965658.html","oct2":"https://www.news.cn/20261026/cbf15c746ad041718364bc5fe09c93ee/c.html","dakar":"https://xinhuanet.com/sports/20261101/2d4bf42f0f724419b358ce0a9c9c315c/c.html","ipo":"https://www.anthropic.com/news/ipo-close","nov":"https://unfccc.int/news/un-climate-change-executive-secretary-simon-stiell-remarks-at-the-closing-plenary-of-cop31","nov2":"https://www.cmse.gov.cn/xwzx/202611/t20261125_57891.html","dec2":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/","dec":"https://public.wmo.int/resources/publication-series/el-ninola-nina-updates/november-2026","gaza":"https://www.unicef.org/sop/stories/what-we-did-and-palestinian-children-2026","dec5":"https://www.news.cn/politics/20261230/5b244aa51f7b494ea44cbe1c179c7f17/c.html"};
+const names=['政治','经济','AI','人文','科学'];
+const pubs={time:'时代周刊',sea3:'联合国',trade:'欧盟理事会',claw:'OpenClaw',seed:'字节跳动',feb2:'SCOTUSblog',uk:'联合国',marai:'OpenAI',iea:'国际能源署',osc:'奥斯卡',astro:'NASA',deep:'DeepSeek',apr:'世界田联',africa:'财政部',may:'外交部',goo:'Google',book:'布克奖',junai:'Anthropic',june:'世界银行',cup:'FIFA',quake2:'美国地质调查局',chinaai:'国家网信办',jul:'国家统计局',fifa:'FIFA',eu:'欧盟委员会',aug:'NASA',aug2:'上交所',sep9:'OpenAI',sepAI:'OpenAI',imf:'IMF',oct:'国家统计局',ipo:'Anthropic',nov:'联合国气候大会',nov2:'中国载人航天',dec2:'Google',dec:'世界气象组织',gaza:'联合国儿基会'};
+const intros=[
+ ['世界回放','12 个月，60 个瞬间，5 条年度线索。',0],
+ ['从公海到桌面','公海保护协定生效。电脑里，多了一只会接活的“小龙虾”。',2],
+ ['雪场与战场','米兰冬奥会闭幕六天后，美以对伊朗发动军事打击。',0],
+ ['海峡牵动油价','为了缓解供应中断，32 国同意动用 4 亿桶应急石油。',1],
+ ['人类又走远了一点','宇航员飞到距地球 40.7 万公里的地方。伦敦，两位选手跑进两小时。',4],
+ ['越过语言的边界','杨双子写下的美食之旅，经金翎译成英文，赢得国际布克奖。',3],
+ ['世界杯扩容','三国，16 座城市，48 支球队。史上规模最大的男足世界杯开球。',3],
+ ['决赛的第 106 分钟','托雷斯一脚定胜负。另一边，景德镇千年的制瓷记忆也有了世界坐标。',3],
+ ['月影掠过地球','从格陵兰到西班牙，白昼短暂暗下去，日冕浮现。',4],
+ ['AI 走上联大讲坛','四年前，5 个代表团提到 AI。今年，这个数字变成了 128。',2],
+ ['两种贸易，两种走势','世贸组织上调货物贸易增速预期，同时下调服务贸易增速预期。',1],
+ ['太空迎来新同伴','神舟二十四号升空，中国空间站迎来首位外籍航天员。',4],
+ ['重新响起的读书声','联合国儿基会年终回顾记录了加沙 36 万名儿童重返课堂的经历。',3]
+];
+const summary=[
+ ['海湾的战事，远处的账单','2 月美以袭击伊朗后，霍尔木兹海峡航运受阻。3 月，32 国同意动用应急石油储备。到 10 月，运输和旅行受挫仍在拖累全球服务贸易预期。',['china','iea','septE']],
+ ['芯片和服务器拉动货物贸易','世贸组织把今年货物贸易增速预测从 1.9% 调至 3.9%，AI 投资是推力之一。中国前三季度 GDP 同比增长 4.6%，其中制造业增加值增长 5.6%。',['septE','oct']],
+ ['从问一句，到托付一件事','年初的 OpenClaw、5 月的 Gemini Spark、9 月的 dots，都让 AI 接手持续性的任务。中国开始规范 AI 陪伴服务，欧盟也要求部分合成内容标明身份。',['claw','goo','sepAI','chinaai','eu']],
+ ['体育刷新纪录，文学重读历史','伦敦马拉松首次跑进两小时，世界杯扩至 48 队。书页里，杨双子借饭桌写殖民时代，安妮·卡森让古希腊神话中的怪物讲述自己的成长。',['apr','fifa','book','nob']],
+ ['从月背望回来，地球也在变','4 月，四名宇航员飞到人类离地球最远的地方。11 月，气候大会留下分歧。12 月，世界气象组织确认本轮厄尔尼诺为 1950 年以来最强。',['astro','nov','dec']]
+];
+const pad=x=>String(x).padStart(2,'0'),color=k=>'var(--viz-series-'+(k+1)+')';
+const mark=(k,muted=false,tip='')=>'<span aria-hidden="true" class="mark type'+k+(muted?' muted-bead':'')+'" style="--hue:'+color(k)+'"'+(tip?' title="'+tip+'"':'')+'></span>';
+const src=k=>'<a class="src" href="'+links[k]+'" target="_blank" rel="noopener noreferrer">'+(pubs[k]||'新华社')+' ↗</a>';
+let m=0,t=-1,timer=null,progress=0,started=0,offset=0;
+const monthly=Array.from({length:13},(_,i)=>rows.filter(r=>r[0]===i));
+function active(){return rows.filter(r=>t<0||r[2]===t)}
+function months(){return [...new Set(active().map(r=>r[0]))]}
+function save(){remember({modelContent:{year:2026,month:m||'全年',topic:names[t]||'全部'},privateContent:{m,t,offset}})?.catch(()=>{})}
+function stop(){clearInterval(timer);timer=null;progress=0;$('#r26play').textContent='▶︎ 回放'}
+function go(month,topic=-1,auto=false){if(!auto)stop();m=month;t=topic;offset=0;draw();save()}
+function step(d,auto=false){
+ const list=months(),i=list.indexOf(m);
+ if(i===list.length-1&&d===1&&auto){stop();return}
+ go(i<0?(d<0?list.at(-1):list[0]):list[(i+list.length+d)%list.length],t,auto);
+}
+$('#r26home').onclick=()=>go(0);
+$('#r26prev').onclick=()=>step(-1);
+$('#r26next').onclick=()=>step(1);
+$('#r26play').onclick=()=>{
+ if(timer){stop();return}
+ if(m===months().at(-1))m=0;
+ if(!m)step(1,true);
+ started=performance.now();
+ timer=setInterval(()=>{if(document.hidden){started=performance.now();return}progress=(performance.now()-started)/14500;if(progress>=1){progress=0;started=performance.now();step(1,true)}},160);
+ $('#r26play').textContent='Ⅱ 暂停';run();
+};
+for(let i=1;i<=12;i++){
+ const slot=document.createElement('div');slot.className='slot';
+ slot.innerHTML='<div class="beads cursor-interaction" aria-hidden="true"></div><button type="button" class="btn btn-ghost">'+pad(i)+'</button>';
+ slot.onclick=()=>{if(slot.querySelector('button').disabled)return;go(i,t)};
+ $('.spool').append(slot);
+}
+names.forEach((s,k)=>{
+ const b=document.createElement('button');b.type='button';b.className='btn';b.style.setProperty('--hue',color(k));
+ b.innerHTML=mark(k)+s;b.onclick=()=>go(0,t===k?-1:k);$('.legend').append(b)
+});
+function entry(date,k,head,body,keys,isYear=false){
+ return '<article class="moment"><div class="stamp">'+date+mark(k)+(isYear?'':'<span class="word">'+names[k]+'</span>')+'</div><div class="copy"><h3>'+head+'</h3><div class="bodytext">'+body+keys.map(src).join('')+'</div></div></article>';
+}
+function draw(){
+ const all=active(),group=all.filter(r=>!m||r[0]===m),isYear=!m&&t<0,focus=!m&&t>=0;
+ const [h,c,k]=intros[m],tone=t>=0?t:k;
+ root.style.setProperty('--tone',color(tone));
+ $('.edition').textContent=m?'2026  /  '+('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')[m-1]):'YEAR IN REVIEW';
+ $('.number').innerHTML=m?pad(m)+'<small>月</small>':'2026';
+ $('h1').textContent=focus?names[t]+'年度回顾':m&&t>=0?names[t]+' · '+group.length+' 个瞬间':h;
+ $('.catch').textContent=focus?summary[t][0]:m&&t>=0?group[0][3]:c;
+ $('.counter').textContent=(m?pad(m)+' / 12':'01 — 12')+'   ·   '+(t<0?'全部主题':names[t]);
+ $('#r26home').setAttribute('aria-pressed',isYear);
+ $$('.legend button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===t);b.setAttribute('aria-label',names[i]+(t===i?'，取消主题选择':'，查看全年'))});
+ $$('.slot').forEach((s,i)=>{
+  const a=monthly[i+1],n=a.filter(r=>t<0||r[2]===t).length,b=s.querySelector('button');
+  s.classList.toggle('on',m===i+1);b.disabled=!n;b.setAttribute('aria-pressed',m===i+1);b.setAttribute('aria-label',(i+1)+' 月，'+n+' 条'+(names[t]||'')+'事件');
+  s.firstChild.innerHTML=a.slice().reverse().map(r=>mark(r[2],t>=0&&t!==r[2],pad(r[0])+'.'+pad(r[1])+' · '+r[3])).join('');
+ });
+ const page=focus?group.slice(offset,offset+5):group;
+ $('h2').textContent=isYear?'串起这一年的五条线索':(m?m+' 月':'全年')+' · '+(names[t]||'大事记');
+ $('.meta').textContent=isYear?'每个符号代表一个瞬间':(focus?(offset+1)+'–'+(offset+page.length)+' / '+group.length+' 条':group.length+' 个瞬间');
+ $('.stories').innerHTML=isYear?summary.map(([h,c,keys],i)=>entry(names[i],i,h,c,keys,true)).join(''):page.map(([a,b,k,h,c,key])=>entry(pad(a)+'.'+pad(b),k,h,c,[key])).join('');
+ $('.tail').replaceChildren();
+ if(focus&&group.length>5){
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=offset+5<group.length?'后续事件 →':'↺ 回到第一条';
+  b.onclick=()=>{offset=offset+5>=group.length?0:offset+5;draw();save()};$('.tail').append(b)
+ }
+ for(const el of [$('.stories'),$('.track')]){el.classList.remove('fade');void el.offsetHeight;el.classList.add('fade')}
+ repaint();
+}
+function restore(state){
+ const s=state?.privateContent||{};
+ if(timer&&s.m===m&&s.t===t&&s.offset===offset)return;
+ stop();
+ t=Number.isInteger(s.t)&&s.t>=0&&s.t<5?s.t:-1;
+ m=months().includes(s.m)?s.m:0;
+ offset=!m&&t>=0&&Number.isInteger(s.offset)&&s.offset>=0&&s.offset<active().length&&s.offset%5===0?s.offset:0;draw()
+}
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),tau=Math.PI*2,{sin,cos,PI}=Math;
+const probe=document.createElement('span');probe.hidden=true;root.append(probe);
+const getColor=v=>{probe.style.color=v;return getComputedStyle(probe).color};
+let swatches,fg,paper,dim,highlight,W,H,R,scale,clock=0,frame=0,anim=0,visible=true,last=0,pointer=0,lean=0,cur=0,back;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function line(g,x,y,X,Y,color,width=1,opacity=1){
+ g.globalAlpha=opacity;g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()
+}
+function dot(g,x,y,r,color,a=1){
+ g.globalAlpha=a;g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()
+}
+function ring(g,r,col,w,alpha,start=0,end=tau){
+ g.globalAlpha=alpha;g.lineWidth=w;g.strokeStyle=col;g.beginPath();g.arc(0,0,r,start,end);g.stroke()
+}
+const dates=rows.map(([mo,d])=>(Date.UTC(2026,mo-1,d)-Date.UTC(2026,0,1))/86400000);
+function repaint(){
+ const box=canvas.getBoundingClientRect();W=box.width;H=box.height;if(!W||!H)return;
+ scale=Math.min(2.5,Math.max(1.5,devicePixelRatio||1));
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ R=Math.min(.445*H,.407*W);
+ swatches=Array.from({length:6},(_,k)=>getColor(color(k)));
+ fg=getColor('var(--foreground)');paper=getColor('var(--background)');dim=getColor('var(--soft)');highlight=getColor('var(--tone)');
+ back=document.createElement('canvas');back.width=canvas.width;back.height=canvas.height;
+ const g=back.getContext('2d');g.scale(scale,scale);g.translate(.503*W,.5*H);
+ const radius=R*.95;
+ let seed=226;const ran=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let j=0;j<170;j++){
+  const x=(ran()-.5)*W,y=(ran()-.5)*H;if(Math.hypot(x,y)<R*.76)continue;
+  const a=ran()*.48+.2;
+  if(j%13===0){line(g,x-2,y,x+2,y,highlight,.8,a);line(g,x,y-2,x,y+2,highlight,.8,a)}
+  else dot(g,x,y,ran()*.85+.2,swatches[j%5],a);
+ }
+ for(let j=0;j<120;j++){
+  const a=j/120*tau,r1=radius*(j%10===0?.902:j%5===0?.93:.968);
+  line(g,cos(a)*r1,sin(a)*r1,cos(a)*radius,sin(a)*radius,dim,j%10===0?1.2:.6,j%10===0?.8:.4);
+ }
+ for(let j=0;j<12;j++)ring(g,R*1.046,highlight,m===j+1?2.3:.9,m===j+1?.95:.25,(j-3)*PI/6+.02,(j-2)*PI/6-.02);
+ let prev=-10,level=0;
+ dates.forEach((d,j)=>{
+  level=d-prev<4?(level+1)%3:0;prev=d;
+  const a=tau*d/365-PI/2,r=(1.045+level*.053)*R,active=(!m||m===rows[j][0])&&(t===-1||t===rows[j][2]);
+  dot(g,r*cos(a),r*sin(a),active?(m||t>=0?2.8:1.75):1.1,swatches[rows[j][2]],active?1:.26)
+ });
+ if(reduced.matches)cur=m;
+ paint();run()
+}
+function paint(){
+ if(!back||!R)return;
+ const g=ctx;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.globalAlpha=1;g.drawImage(back,0,0);
+ g.setTransform(scale,0,0,scale,.503*W*scale,.5*H*scale);
+ const r=R*.713,phi=clock*.19+cur*1.74+lean*.82,tilt=-.34+.21*sin(phi*.58)+lean*.23;
+ const orb=(front,j)=>{
+  g.save();g.rotate((j===0?-.37:.59)+sin(phi*.46)*.12);
+  const rx=R*(j===0?1.21:1.1),ry=R*(j===0?.36:.49),a=(clock*(.5+.2*j)+2.7*j+cur*.6)%tau;
+  g.strokeStyle=j===0?highlight:swatches[4];g.globalAlpha=front?.65:.4;g.lineWidth=j===0?1.15:.7;
+  g.beginPath();g.ellipse(0,0,rx,ry,0,front?0:PI,front?PI:tau);g.stroke();
+  if((sin(a)>=0)===front){
+   dot(g,rx*cos(a),ry*sin(a),6.5,swatches[1+j*2],.17);
+   dot(g,rx*cos(a),ry*sin(a),3.3,swatches[1+j*2]);
+  }g.restore()
+ };
+ orb(false,0);orb(false,1);
+ const halo=g.createRadialGradient(0,0,r*.66,0,0,r*1.32);halo.addColorStop(0,highlight);halo.addColorStop(1,'transparent');
+ dot(g,0,0,r*1.32,halo,.24);
+ dot(g,0,0,r,paper,1);
+ g.save();g.rotate(tilt);
+ const fill=g.createRadialGradient(-r*.39,-r*.56,r*.12,0,0,r*1.1);
+ fill.addColorStop(0,paper);fill.addColorStop(.57,highlight);fill.addColorStop(1,swatches[4]);dot(g,0,0,r,fill,.19);
+ const n=R<80?35:51;
+ for(let i=1;i<n;i++){
+  const lat=(i/n-.5)*PI,c=cos(lat),s=sin(lat),count=Math.round(c*n*1.4);
+  for(let j=0;j<count;j++){
+   const lon=PI*((j+(i%2)*.5)/count-.5);
+   const x=sin(lon)*c,z=cos(lon)*c;
+   const w=sin(lat*5+phi+1.8*cos(lon*3+phi*.64))+cos(lon*4-phi*.8+2.1*sin(lat*4-phi*.17))*.85+.45*sin(9*lat-2*lon+phi*.72);
+   const index=w<-.52?4:w<.36?(m||t>=0?names.findIndex((_,k)=>swatches[k]===highlight):0):5;
+   const k=(.32+.68*Math.abs(w/2.4))*(.52+.48*z);
+   const rad=(.34+1.56*k)*Math.min(1.4,r/76);
+   dot(g,x*r,s*r,rad,swatches[index]||highlight,.44+.54*k)
+  }
+ }
+ for(let j=0;j<17;j++){
+  const start=-1.43+j*.17;
+  g.beginPath();
+  for(let i=0;i<=70;i++){
+   const lon=i*PI/70-PI/2,lat=start+cos(start)*(.28*sin(3*lon+phi+start*2)+.12*cos(4*start-phi));
+   const x=r*sin(lon)*cos(lat),y=r*sin(lat);
+   if(!i)g.moveTo(x,y);else g.lineTo(x,y)
+  }
+  g.globalAlpha=.55;g.lineWidth=.65;g.strokeStyle=j%3?highlight:swatches[4];g.stroke()
+ }
+ g.restore();
+ ring(g,r,highlight,.9,.72);ring(g,r*1.035,highlight,.6,.4);
+ orb(true,0);orb(true,1);
+ const a=-PI*.5+(cur?cur-.5:clock*.15)*tau/12;
+ const x=R*1.045*cos(a),y=R*1.045*sin(a);
+ dot(g,x,y,7.5,highlight,.2);dot(g,x,y,4.3,paper);dot(g,x,y,3.1,highlight);
+ if(timer&&m)ring(g,R*.998,highlight,2,1,-PI*.5,-PI*.5+tau*progress);
+}
+function cycle(now){
+ anim=0;if(!root.isConnected||!visible||document.hidden)return;
+ if(now-last>=48){
+  const dt=Math.min(70,now-last);last=now;
+  if(!reduced.matches){clock+=dt*.001;cur+=(m-cur)*.16;lean+=(pointer-lean)*.12}
+  paint()
+ }
+ run()
+}
+function run(){if(!anim&&visible&&!document.hidden&&(!reduced.matches||timer))anim=requestAnimationFrame(cycle)}
+$('.sleeve').addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();pointer=Math.min(1,Math.max(-1,(e.clientX-b.left)/b.width*2-1))});
+$('.sleeve').addEventListener('pointerleave',()=>pointer=0);
+new ResizeObserver(repaint).observe(canvas);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;run()}).observe(root);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repaint);
+reduced.addEventListener('change',repaint);
+document.addEventListener('visibilitychange',run);
+
+restore(recall());
+})();
+</script></body></html>
