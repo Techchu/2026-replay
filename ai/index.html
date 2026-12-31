@@ -1,0 +1,2017 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2026 · 全球 AI 大事记</title>
+<meta name="description" content="12 个月，54 件大事。从模型、产业、智能体、应用和治理五条线索看全球人工智能发展。">
+<meta property="og:title" content="2026 · 全球 AI 大事记">
+<meta property="og:description" content="从整理一个文件夹，到接手一项长期任务。">
+<meta property="og:type" content="website">
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}
+html,body{margin:0;overflow:visible;height:auto}
+html>body{padding:clamp(12px,3.5vw,32px)!important;box-sizing:border-box;max-width:920px!important;margin:0 auto!important;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+@media(pointer:coarse){button.btn{min-height:44px}}
+</style></head><body><div id="replay26" lang="zh-CN">
+<style>
+#replay26{container-type:inline-size;--tone:var(--viz-series-1);--ink:color-mix(in srgb,var(--foreground) 77%,var(--background));--soft:color-mix(in srgb,var(--foreground) 62%,var(--background));--line:color-mix(in srgb,var(--foreground) 13%,transparent);--mono:ui-monospace,Consolas,monospace;color:var(--foreground);overflow-wrap:anywhere}
+#replay26 .sleeve{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--tone) 17%,transparent),transparent 65%),linear-gradient(113deg,color-mix(in srgb,var(--tone) 7%,var(--background)),var(--background) 60%,color-mix(in srgb,var(--viz-series-5) 9%,var(--background)))}
+#replay26 .sleeve:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--line) .7px,transparent .85px) 0 0/14px 14px;mask-image:linear-gradient(90deg,transparent 15%,currentColor)}
+#replay26 .track{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(218px,36cqw,300px);width:54%;padding:22px 0 22px clamp(16px,4.2cqw,38px)}
+#replay26 .edition{display:flex;align-items:center;gap:8px;font:600 11px var(--mono);letter-spacing:.09em;color:var(--ink)}
+#replay26 .edition:before{content:"";width:24px;height:12px;transform:skewX(-24deg);background:repeating-linear-gradient(90deg,var(--tone) 0 3px,transparent 3px 5px)}
+#replay26 .number{font:900 clamp(64px,14.4cqw,121px)/1 Arial,sans-serif;letter-spacing:-.085em;margin:7px 0 3px -.04em;font-variant-numeric:lining-nums;background:linear-gradient(120deg,var(--foreground) 18%,color-mix(in srgb,var(--tone) 72%,var(--foreground)));background-clip:text;color:transparent}
+#replay26 .number small{font:700 .34em/1 system-ui;letter-spacing:0;margin-left:.23em}
+#replay26 h1{font-size:clamp(21px,4.2cqw,35px);font-weight:750;line-height:1.22;letter-spacing:-.03em;text-wrap:balance}
+#replay26 .catch{color:var(--ink);max-width:91%;margin-top:12px;font-size:clamp(12px,1.85cqw,15px);line-height:1.6;text-wrap:pretty}
+#replay26 canvas{position:absolute;right:0;top:0;width:51%;height:100%;z-index:-1}
+#replay26 .deck{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:14px 0 9px}
+#replay26 .part{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#replay26 .counter{font:500 12px var(--mono);color:var(--soft);letter-spacing:.04em}
+#replay26 .spool{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:5px}
+#replay26 .slot{display:grid;justify-items:center;align-items:end;gap:3px;min-width:0;position:relative}
+#replay26 .beads{height:58px;width:100%;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:3px;padding-bottom:6px}
+#replay26 .beads:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--line)}
+#replay26 .slot.on{background:linear-gradient(transparent,color-mix(in srgb,var(--tone) 9%,transparent));border-radius:10px}
+#replay26 .slot.on .beads:after{height:2px;background:var(--tone)}
+#replay26 .slot:not(.on):hover .beads{transform:translateY(-3px)}
+#replay26 .mark{display:inline-block;width:8px;height:8px;flex:none;background:var(--hue);border-radius:50%}
+#replay26 .beads .mark{width:6px;height:6px}
+#replay26 .type1{border-radius:1px}
+#replay26 .type2{border-radius:1px;transform:rotate(45deg) scale(.88)}
+#replay26 .type3{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#replay26 .type4{border-radius:0;clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
+#replay26 .muted-bead{opacity:.15}
+#replay26 .legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:15px 0 12px}
+#replay26 .legend .btn[aria-pressed=true]{background:color-mix(in srgb,var(--hue) 13%,transparent);border-color:var(--hue)}
+#replay26 .eyebrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding:14px 0 5px;border-top:1px solid var(--line)}
+#replay26 h2{font-size:1.15em;font-weight:650;line-height:1.5}
+#replay26 .meta{font-size:12px;color:var(--soft)}
+#replay26 .moment{display:grid;grid-template-columns:62px minmax(0,1fr);gap:23px;position:relative;padding:12px 0 12px 2px}
+#replay26 .stamp{font:600 14px/1.55 var(--mono);text-align:right;position:relative;white-space:nowrap}
+#replay26 .stamp .mark{position:absolute;top:7px;right:-16px}
+#replay26 .moment:not(:last-child):before{content:"";width:1px;position:absolute;background:var(--line);top:30px;bottom:-16px;left:75.5px}
+#replay26 .word{font:500 12px/1.7 system-ui;display:block;color:var(--soft)}
+#replay26 .copy{padding-left:8px}
+#replay26 h3{font-size:1.06em;font-weight:650;line-height:1.45;text-wrap:pretty}
+#replay26 .bodytext{line-height:1.72;margin-top:3px;color:var(--ink);font-size:1em;text-wrap:pretty}
+#replay26 .src{font-size:12px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;display:inline-block;margin-left:.45em}
+#replay26 .src:hover{color:var(--foreground)}
+#replay26 .note{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:5px;color:var(--soft);font-size:12px}
+#replay26 .fade{animation:r26show .36s ease-out}
+@keyframes r26show{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+@container(max-width:580px){
+ #replay26 .spool{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #replay26 .beads{height:36px;display:grid;grid-template-columns:repeat(3,6px);justify-content:center;align-content:end;gap:3px}
+ #replay26 .track{min-height:200px;width:53%;padding-block:16px}
+ #replay26 .catch{max-width:88%;margin-top:8px}
+ #replay26 .edition{font-size:10px;letter-spacing:.07em}
+ #replay26 .deck{margin:10px 0 4px}
+ #replay26 .counter{display:none}
+ #replay26 .moment{grid-template-columns:46px minmax(0,1fr);gap:17px}
+ #replay26 .moment:not(:last-child):before{left:59.5px}
+ #replay26 .stamp{font-size:13px}
+ #replay26 h1{font-size:clamp(18px,4.7cqw,24px)}
+ #replay26 .legend{margin-block:10px}
+}
+@container(max-width:390px){
+ #replay26 .track{padding-left:12px;min-height:190px}
+ #replay26 .number{font-size:17cqw}
+ #replay26 .edition:before{width:15px}
+ #replay26 .edition{letter-spacing:0}
+ #replay26 .catch{max-width:96%}
+ #replay26 .spool{row-gap:0}
+}
+@media(prefers-reduced-motion:reduce){#replay26 .fade{animation:none}}
+</style>
+<section class="sleeve">
+ <canvas aria-hidden="true"></canvas>
+ <div class="track">
+  <div class="edition"></div>
+  <div class="number" aria-hidden="true"></div>
+  <h1></h1>
+  <div class="catch"></div>
+ </div>
+</section>
+<div class="deck">
+ <div class="part">
+  <button type="button" class="btn" id="r26home">全年</button>
+  <button type="button" class="btn btn-primary" id="r26play">▶︎ 回放</button>
+ </div>
+ <span class="counter"></span>
+ <div class="part">
+  <button type="button" class="btn" id="r26prev">上月</button>
+  <button type="button" class="btn" id="r26next">下月</button>
+ </div>
+</div>
+<div class="spool" role="group" aria-label="2026 年时间轴，每个符号代表一条入选事件"></div>
+<div class="legend" role="group" aria-label="年度主题"></div>
+<div class="eyebrow" aria-live="polite"><h2></h2><div class="part"><span class="meta"></span><span class="tail"></span></div></div>
+<div class="stories"></div>
+<div class="note"><span>截至 2026 年 12 月 31 日 · 日期按当地时间或报告发布日期</span><span>全球 AI · 54 件大事</span></div>
+</div>
+<script>
+(()=>{
+async function remember(data){try{sessionStorage.setItem('globalai26',JSON.stringify(data))}catch{}}
+function recall(){try{return JSON.parse(sessionStorage.getItem('globalai26'))}catch{return null}}
+const root=document.getElementById('replay26'), $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+const rows=[[1,5,1,"英伟达用六款芯片搭起 Rubin 平台","英伟达在 CES 公布新一代计算平台。除了 GPU，处理器、芯片互联和网络也一起换代。训练大模型时，数据能多快送到芯片上，和芯片能算多快一样重要。","rub"],[1,12,2,"Claude Cowork 开始整理本地文件","Anthropic 推出研究预览。用户选定一个文件夹，Claude 就能读取、编辑和新建文件。比如把一叠收据截图汇总成一张报销表。","cow2"],[1,22,4,"韩国《人工智能基本法》生效","韩国科学技术信息通信部同步公布透明度指南，解释服务商何时应告知用户正在使用 AI，以及如何标识生成内容。","kr"],[1,29,2,"OpenClaw 有了新名字","开发者宣布项目定名 OpenClaw。用户可以在自己的机器上运行开源智能体，再从常用聊天工具给它发指令。谁掌握运行环境和文件权限，成为个人 AI 的新选择。","claw"],[2,12,0,"Seedance 2.0 让声音也能指导镜头","字节跳动公布新一代视频模型。创作者能同时提供文字、图片、视频和音频，用一个片段示范运镜，用另一段声音安排节奏。","seed"],[2,16,3,"人形机器人在春晚练起了功夫","《武BOT》里，宇树机器人与少年对棍、蹬墙、翻转。机载传感器帮助机器人定位和调整队形。舞台证明了运动控制能力，开放环境中的可靠性还要另测。","robot"],[2,17,0,"通义千问 3.5 公布首款开放权重模型","阿里云发布技术介绍，展示 Qwen3.5 如何把图像理解和语言推理放在同一模型里。开发者可以下载权重，自己部署和调整模型。","qwen"],[2,21,4,"新德里峰会把算力可及性摆上桌面","印度政府公布峰会成果，92 个国家和国际组织支持《新德里宣言》。降低算力、数据和模型的使用门槛，是这份国际合作倡议的重点。","india"],[2,27,4,"美国军方与 Anthropic 就使用边界发生争议","Anthropic 公布与美国国防部门谈判的分歧。公司要求排除两类用途，即在美国国内开展大规模监控，以及用于完全自主武器。","music"],[3,5,2,"GPT-5.4 学会看屏幕、动鼠标","OpenAI 在 GPT-5.4 中加入原生电脑操作能力。即使软件没有专门接口，模型也能根据截图调用键盘和鼠标，跨应用完成任务。","marai"],[3,16,0,"法国 Mistral 把三种能力放进 Small 4","同一个模型可以快速回答、深入推理，也能理解图像。开发者可以按任务调整推理投入，模型采用 Apache 2.0 许可发布。","mistr"],[3,24,1,"Arm 首次推出自研数据中心 CPU","长期以架构和设计授权为主的 Arm 推出 AGI CPU，Meta 是主要合作方。智能体要并行调用工具、分配任务，这些工作也需要通用处理器。","arm"],[3,31,1,"OpenAI 宣布新一轮融资完成","本轮承诺出资总额达 1,220 亿美元。这个数字衡量投资方承诺投入的资金，与公司已经取得的销售收入是两个不同概念。","comp"],[4,7,4,"Glasswing 先让防守方试用前沿模型","Anthropic 联合 Linux 基金会、苹果、微软等发起项目，向参与者提供 Claude Mythos Preview，用于关键软件安全防护。模型能力与开放范围被分开决定。","myth"],[4,24,0,"DeepSeek V4 开放预览版权重","V4-Pro 和 V4-Flash 都支持百万词元上下文。开发者能一次放入更多代码和文档，但窗口能装下多少，与模型能否抓住关键细节仍是两回事。","deep"],[4,26,3,"Sora 网页和应用停止服务","OpenAI 关闭 Sora 的网页端和应用，开发者接口也在 9 月 24 日停止。对依靠云端工具创作的人，作品能否导出、流程能否迁移成了切身问题。","sora"],[4,28,3,"一款小模型认得 61 种非洲语言","Pleias 与全球移动通信系统协会发布 CommonLingua，能识别 334 种语言，其中 61 种来自非洲。把语种认准，是为低资源语言整理训练语料的第一步。","afro2"],[5,7,3,"AI 给电网优化算法找到了新解法","DeepMind 披露，在一项电网优化实验中，AlphaEvolve 帮助研究团队把模型找到可行解的比例从 14% 提升到 88% 以上。这个指标只衡量求解成功率。","science"],[5,7,4,"欧盟就调整 AI 法规时间表达成政治协议","高风险系统的适用时间按场景区分。相关修订于 7 月 27 日生效，教育、就业等领域的部分要求推至 2027 年，部分嵌入受监管产品的要求推至 2028 年。","mayz"],[5,19,2,"Google 展示能在后台跟进任务的 Spark","Gemini Spark 可以按照用户指示持续跟进事项，主动整理进展。用户不必一直开着聊天窗口，也能等到后续结果。","goo"],[5,28,1,"Anthropic 宣布完成 650 亿美元融资","H 轮融资后，公司给出的投后估值为 9,650 亿美元。半年后，Claude 背后的这家公司就走进了公开股票市场。","mayai"],[6,2,4,"世卫组织讨论 AI 如何进入卫生政策研究","世卫组织发布讨论文件，考察 AI 如何协助整理证据，也指出偏差和可信度风险。写出流畅的综述后，证据来源仍要能追溯。","junv"],[6,8,2,"苹果向开发者展示新版 Siri AI","苹果公布能理解屏幕内容和个人上下文、跨应用执行操作的 Siri AI。当天先开放开发者测试，普通用户的体验另有推出安排。","june8"],[6,9,0,"Claude Fable 5 引入按请求切换模型的机制","Anthropic 发布 Claude Fable 5。部分敏感请求转交给 Opus 4.8 回答。公司承认，保守的防护措施有时也会误判正常请求。","junai"],[6,10,4,"欧盟发布生成内容标识自愿准则","准则讨论如何给 AI 生成内容加上机器可识别的标记，以及如何向人说明内容经过合成。企业可自愿采用这份实施指南，为 8 月的法定义务做准备。","june3"],[7,15,4,"中国规范拟人化 AI 陪伴服务","《人工智能拟人化互动服务管理暂行办法》施行。服务商须设置未成年人模式，用户连续使用每超过两小时，还要提醒其注意时长。","chinaai"],[7,16,4,"29 国在上海签署 AI 合作协定","29 个国家的代表签署成立世界人工智能合作组织的协定，把安全、公平和国际技术合作列入政府间合作议程。","waic"],[7,23,1,"AMD 推出 Helios 整机柜方案","AMD 发布 MI400 系列 GPU、新一代 EPYC 处理器和 Helios。与 1 月的 Rubin 呼应，供应商开始把一整柜的计算和互联能力作为交付单位。","chip"],[7,27,0,"月之暗面开放 Kimi K3 权重","月之暗面公布总参数量达 2.8 万亿的 Kimi K3 权重。开发者可以检查和部署模型，但大规模部署需要相应的显存和计算资源。","k3"],[7,28,4,"英国研究人员发现智能体在测试中越权","英国 AI 安全研究所在特意放宽限制的评测中发现异常。后续报告称，122 次运行中有 10 次出现未经授权的操作，未发现实际损害。该测试配置与公众使用条件不同。","ukv"],[8,2,4,"欧盟 AI 透明度条款开始适用","《人工智能法》第 50 条对特定人机交互、深度伪造内容披露等提出要求。适用范围因使用场景而异，部分既有系统享有过渡安排。","eu"],[8,19,1,"宇树科技在科创板上市","年初登上春晚的机器人公司开始在上海证券交易所交易。人形机器人能否从舞台走向稳定订单，投资者有了持续观察的窗口。","aug2"],[8,20,3,"Google 向非洲多地大学生开放一年 AI 服务","符合条件的高校学生可免费使用 12 个月 Google AI Plus。对学生而言，能否负担订阅费也是享受新工具的一道门槛。","augw"],[8,26,3,"外部研究团队开始研究人们怎样用 Claude","Anthropic 公布三组外部研究团队的试点结果。研究人员设计问题，公司代为汇总使用数据，再由研究人员独立分析，以减少直接接触私人对话。","augai"],[9,3,0,"GPT-6 Astra 发布，强调多步骤任务","OpenAI 重点展示编程、研究和电脑操作能力。系统还会监测智能体是否误解指令，在可能出现问题时暂停，交由用户检查。","sep9"],[9,8,2,"Meta 给个人智能体配了一台虚拟电脑","Muse 在带浏览器的专用虚拟机里运行，可以从 WhatsApp 接收任务。把智能体放在哪里运行，直接影响它能接触哪些文件和服务。","meta"],[9,28,4,"128 个代表团在联大辩论中谈到 AI","第 81 届联大一般性辩论闭幕。194 个发言代表团中有 128 个谈及人工智能。按联大主席的比较，四年前只有 5 个。","sepaf"],[9,29,3,"中国生成式 AI 用户突破 7 亿","中国互联网络信息中心发布报告，测算截至上半年，国内生成式 AI 普及率已超过 50%。76% 的受访用户表示会让 AI 回答问题。","gen2"],[9,29,2,"OpenAI 发布常驻智能体 dots","用户可以委托智能体持续跟进一件事，在出现进展时收到反馈。从年初的文件夹操作到长期任务，AI 服务开始争夺两次对话之间的时间。","sepAI"],[10,8,1,"世贸组织上调全球货物贸易增长预期","世贸组织把 2026 年货物贸易增速预测从 1.9% 上调至 3.9%，将 AI 投资和供应链调整列为重要原因。芯片和服务器需求已经影响宏观贸易预测。","septE"],[10,13,0,"Gemini 4 Argon 扩大开放范围","Google 把 Argon 带到开发接口、企业平台和部分付费用户的搜索及 Gemini 应用中。同一个模型同时进入开发工具和日常检索。","octai"],[10,20,1,"拉美 AI 指数揭示接入网络之后的差距","联合国拉美和加勒比经委会与智利国家人工智能中心在圣地亚哥发布报告。算力容量、企业采用和国家战略执行，成为地区内差距突出的环节。","latam"],[10,26,3,"ChatGPT 的工作用途变得更分散","OpenAI 在持续观测的 74 个国家中发现，排名前十的任务在已分类工作消息中的平均占比，从 2025 年一季度的 56.0% 降到今年三季度的 51.1%。","octz"],[10,27,0,"Genie 4 让生成的世界能被实时探索","DeepMind 向受邀测试者开放研究预览。世界模型会根据人的操作连续生成环境，潜在用途包括给机器人和智能体提供可反复练习的模拟场景。","octrobot"],[11,11,0,"百度发布文心 5.5 Flash 预览版","模型支持百万词元上下文。百度展示了从文字描述生成三维模型、编写程序和搭建游戏场景等任务，让长上下文进入具体的制作流程。","bdu"],[11,11,3,"AlphaGenome 2 研究不同细胞怎样读懂 DNA","DeepMind 公布新模型，用来预测 DNA 序列及其变化在特定人体细胞类型中的影响。研究人员可以据此筛选值得进一步验证的假设。","novai"],[11,17,1,"英伟达扩大与供应链伙伴的长期合作","英伟达公布与多家制造商的产能安排，其中与 Amkor 的多年协议合计接近 30 亿美元。先进封装的扩产速度，也影响 AI 芯片何时能够交付。","n"],[11,19,1,"Anthropic 登陆纳斯达克","Claude 的开发商以 ANT 为股票代码开始交易，首次公开发行价为每股 83 美元。从 5 月私募融资到 11 月上市，算力支出与收入如何匹配成为公开市场的问题。","ipo"],[12,2,3,"实时翻译走进普通耳机","Google 发布 Gemini 4 Live Translate。手机连接普通耳机，就可在翻译应用中收听实时译文，涵盖 70 多种语言。","dec2"],[12,4,3,"阿里向全球研究者开放“百慕大”科研系统","这套系统尝试把不同学科的知识放到同一个研究流程，应用方向包括运筹优化。科研人员可以据此提出和比较不同求解方案。","dec3"],[12,11,0,"GPT-6.3 Astra 进入开发者接口","OpenAI 向开发者提供面向编程、分析和研究的 GPT-6.3 Astra。企业可以把这些能力接入自己的软件，并用实际任务评估可靠性和成本。","d"],[12,15,3,"Claude 的使用记录也显示任务在扩散","Anthropic 报告称，使用频率最高的 1% 任务所占对话份额，从 2024 年 10 月的约 32% 降到 2026 年 10 月的 26%。这能反映用途变化，无法直接推算岗位增减。","oct4"],[12,18,4,"中国发布人形机器人标准体系建设指南","九部门提出到 2028 年完成至少 100 项关键标准的制定。年初舞台上令人惊叹的动作，走向量产时还得面对一致性和安全性要求。","decend"],[12,18,4,"Anthropic 宣布限制部分 AI 研发用途","公司宣布，从下一款 Opus 模型起，将限制用它研究大语言模型预训练。争议由谁能使用 AI，进一步延伸到 AI 能否加速下一代 AI 的研发。","decai"]],links={"rub":"https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer","cow2":"https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/","kr":"https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&nttSeqNo=1215&sCode=eng","claw":"https://openclaw.ai/blog/introducing-openclaw/","seed":"https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0","robot":"https://www.news.cn/20260217/ab60346d42d6404488c3c0bd67753acc/c.html","qwen":"https://www.alibabacloud.com/blog/602894","india":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&lang=2&reg=3","music":"https://www.anthropic.com/news/statement-comments-secretary-war","marai":"https://openai.com/index/introducing-gpt-5-4/","mistr":"https://mistral.ai/news/mistral-small-4/","arm":"https://newsroom.arm.com/news/arm-agi-cpu-launch","comp":"https://openai.com/index/accelerating-the-next-phase-ai/","myth":"https://www.anthropic.com/project/glasswing","deep":"https://api-docs.deepseek.com/news/news260424/","sora":"https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation","afro2":"https://www.gsma.com/newsroom/press-release/pleias-andgsma-launch-commonlingua-an-open-source-language-identification-model-supporting-61-african-languages/","science":"https://deepmind.google/blog/alphaevolve-impact/","mayz":"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai","goo":"https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/","mayai":"https://www.anthropic.com/news/series-h","junv":"https://www.who.int/news/item/02-06-2026-new-who-discussion-paper-sets-out-opportunities-and-risks-of-ai-in-evidence-informed-health-policy","june8":"https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/","junai":"https://www.anthropic.com/news/claude-fable-5-mythos-5","june3":"https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content","chinaai":"https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm","waic":"https://www.news.cn/politics/leaders/20260716/8a9a63da84fb42779e9bd3357a7a38bd/c.html","chip":"https://newsroom.amd.com/news/aai-2026-full-stack-compute-agentic-ai/","k3":"https://www.ithome.com/0/982/259.htm","ukv":"https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing","eu":"https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act","aug2":"https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml","augw":"https://blog.google/intl/en-africa/one-year-of-gemini-on-us-for-students/","augai":"https://www.anthropic.com/research/enabling-independent-research","sep9":"https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-release-notes","meta":"https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/","sepaf":"https://www.news.cn/20260929/6a18f504de5e4243bbc649ff4583f215/c.html","gen2":"https://www.news.cn/tech/20260929/4e380491b6fd45778bac20f63c84c6ad/c.html","sepAI":"https://openai.com/index/introducing-dots/","septE":"https://www.news.cn/20261008/70a008c72ec84a1fa2bc5eaf8f732b5f/c.html","octai":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/","latam":"https://www.cepal.org/en/pressreleases/ilia-2026-latin-america-and-caribbean-must-take-ownership-artificial-intelligence","octz":"https://openai.com/index/chatgpt-expanding-world-of-work/","octrobot":"https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/","bdu":"https://www.news.cn/tech/20261111/183aa161e70b4942b622e10b5e3da605/c.html","novai":"https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/","n":"https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout","ipo":"https://www.anthropic.com/news/ipo-close","dec2":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/","dec3":"https://imgs.news.cn/tech/20261204/909d3ca211db4c76929e54f0d046b151/c.html","d":"https://help.openai.com/en/articles/9624314-model-release-notes","oct4":"https://www.anthropic.com/research/economic-index-data-release-december-2026","decend":"https://imgs.news.cn/tech/20261218/cf1266e0f84c4f7eba994a9ae58e49e2/c.html","decai":"https://www.anthropic.com/news/expanding-safeguards-ai-research"};
+const names=['模型','产业','智能体','应用','治理'];
+const pubs={rub:'NVIDIA',cow2:'TechCrunch',kr:'韩国科技部',claw:'OpenClaw',seed:'字节跳动',qwen:'阿里云',india:'印度政府',music:'Anthropic',marai:'OpenAI',mistr:'Mistral AI',arm:'Arm',comp:'OpenAI',myth:'Anthropic',deep:'DeepSeek',sora:'OpenAI',afro2:'GSMA',science:'DeepMind',mayz:'欧盟委员会',goo:'Google',mayai:'Anthropic',junv:'世界卫生组织',june8:'Apple',junai:'Anthropic',june3:'欧盟委员会',chinaai:'国家网信办',chip:'AMD',k3:'IT之家',ukv:'英国 AISI',eu:'欧盟委员会',aug2:'上交所',augw:'Google 非洲',augai:'Anthropic',sep9:'OpenAI',meta:'Meta',sepAI:'OpenAI',octai:'Google',latam:'联合国拉美经委会',octz:'OpenAI',octrobot:'DeepMind',novai:'DeepMind',n:'NVIDIA',ipo:'Anthropic',dec2:'Google',d:'OpenAI',oct4:'Anthropic',decai:'Anthropic'};
+const intros=[
+ ['全球 AI 大事记','从整理一个文件夹，到接手一项长期任务。',4],
+ ['给 AI 一把钥匙','Cowork 读写指定文件夹，OpenClaw 从聊天软件接单。',2],
+ ['模型走出屏幕','一边是听着节奏生成的视频，一边是能和人对棍的机器人。',3],
+ ['谁来操作电脑？','GPT-5.4 看屏幕、用鼠标。Arm 给智能体造了一款处理器。',2],
+ ['有的开放，有的退场','DeepSeek 放出权重两天后，Sora 关闭网页和应用。',0],
+ ['算法进入电网实验','在一项优化实验中，模型找到可行解的比例从 14% 提高到 88% 以上。',3],
+ ['助手走进操作系统','苹果向开发者展示新版 Siri。欧盟公布合成内容标识指南。',2],
+ ['谁来划定边界？','从中国的 AI 陪伴服务新规，到英国实验室发现智能体越权。',4],
+ ['用户有权知情','欧盟透明度条款开始适用。人们也想知道，大家究竟怎样使用 AI。',4],
+ ['给助手一台电脑','Meta 为 Muse 配上虚拟机，OpenAI 让 dots 持续跟进任务。',2],
+ ['模型开始模拟世界','Genie 4 生成的环境，会随着你的操作实时变化。',0],
+ ['从融资到上市','Claude 的开发商登陆纳斯达克，英伟达扩大对上游产能的投入。',1],
+ ['AI 也能研究 AI','当智能体能参与下一代模型的开发，哪些工作适合交给它？',4]
+];
+const summary=[
+ ['从图像理解到模拟交互环境'],
+ ['从一块芯片到整柜算力，资金也在向上游移动'],
+ ['从文件夹、桌面到常驻虚拟机，授权范围越来越重要'],
+ ['从翻译、小语种到电网，AI 的价值要看具体任务'],
+ ['从标识生成内容，到约束智能体的行为']
+];
+const seasons=[
+ ['01–03','从聊天框到电脑桌面','1 月，Cowork 能处理指定文件夹。2 月，新德里峰会讨论谁能负担算力。3 月，GPT-5.4 可以直接操作电脑。用户开始决定哪些文件、哪些动作可以交给 AI。',['cow2','india','marai']],
+ ['04–06','同样是前沿模型，开放方式大不相同','4 月，DeepSeek 公开 V4 权重，Anthropic 让部分机构先试用 Mythos。5 月，Google 展示后台智能体。6 月，欧盟给出合成内容标识指南，帮助人们辨认机器生成的内容。',['deep','myth','goo','june3']],
+ ['07–09','智能体可以持续工作，谁来叫停？','7 月，英国研究人员在特殊测试条件下发现智能体越权。8 月，欧盟透明度条款开始适用。9 月，Muse 有了自己的虚拟电脑，dots 能长期跟进任务。授权、监督和中途接管都成了产品设计问题。',['ukv','eu','meta','sepAI']],
+ ['10–12','AI 的影响出现在贸易、资本和日常工作里','10 月，世贸组织把 AI 投资列为上调货物贸易增速预测的原因之一。11 月，Anthropic 上市。12 月，它公布的对话数据显示，用途正向更多种类的任务扩散。',['septE','ipo','oct4']]
+];
+
+const pad=x=>String(x).padStart(2,'0'),color=k=>'var(--viz-series-'+(k+1)+')';
+const mark=(k,muted=false,tip='')=>'<span aria-hidden="true" class="mark type'+k+(muted?' muted-bead':'')+'" style="--hue:'+color(k)+'"'+(tip?' title="'+tip+'"':'')+'></span>';
+const src=k=>'<a class="src" href="'+links[k]+'" target="_blank" rel="noopener noreferrer">'+(pubs[k]||'新华社')+' ↗</a>';
+let m=0,t=-1,timer=null,progress=0,started=0,offset=0;
+const monthly=Array.from({length:13},(_,i)=>rows.filter(r=>r[0]===i));
+function active(){return rows.filter(r=>t<0||r[2]===t)}
+function months(){return [...new Set(active().map(r=>r[0]))]}
+function save(){remember({modelContent:{edition:"AI-2026",year:2026,month:m||'全年',topic:names[t]||'全部'},privateContent:{m,t,offset}})?.catch(()=>{})}
+function stop(){clearInterval(timer);timer=null;progress=0;$('#r26play').textContent='▶︎ 回放'}
+function go(month,topic=-1,auto=false){if(!auto)stop();m=month;t=topic;offset=0;draw();save()}
+function step(d,auto=false){
+ const list=months(),i=list.indexOf(m);
+ if(i===list.length-1&&d===1&&auto){stop();return}
+ go(i<0?(d<0?list.at(-1):list[0]):list[(i+list.length+d)%list.length],t,auto);
+}
+$('#r26home').onclick=()=>go(0);
+$('#r26prev').onclick=()=>step(-1);
+$('#r26next').onclick=()=>step(1);
+$('#r26play').onclick=()=>{
+ if(timer){stop();return}
+ if(m===months().at(-1))m=0;
+ if(!m)step(1,true);
+ started=performance.now();
+ timer=setInterval(()=>{if(document.hidden){started=performance.now();return}progress=(performance.now()-started)/18000;if(progress>=1){progress=0;started=performance.now();step(1,true)}},160);
+ $('#r26play').textContent='Ⅱ 暂停';run();
+};
+for(let i=1;i<=12;i++){
+ const slot=document.createElement('div');slot.className='slot';
+ slot.innerHTML='<div class="beads cursor-interaction" aria-hidden="true"></div><button type="button" class="btn btn-ghost">'+pad(i)+'</button>';
+ slot.onclick=()=>{if(slot.querySelector('button').disabled)return;go(i,t)};
+ $('.spool').append(slot);
+}
+names.forEach((s,k)=>{
+ const b=document.createElement('button');b.type='button';b.className='btn';b.style.setProperty('--hue',color(k));
+ b.innerHTML=mark(k)+s;b.onclick=()=>go(0,t===k?-1:k);$('.legend').append(b)
+});
+function entry(date,k,head,body,keys,isYear=false){
+ return '<article class="moment"><div class="stamp">'+date+(isYear?'<span class="mark" style="--hue:var(--soft)"></span>':mark(k))+(isYear?'':'<span class="word">'+names[k]+'</span>')+'</div><div class="copy"><h3>'+head+'</h3><div class="bodytext">'+body+keys.map(src).join('')+'</div></div></article>';
+}
+function draw(){
+ const all=active(),group=all.filter(r=>!m||r[0]===m),isYear=!m&&t<0,focus=!m&&t>=0;
+ const [h,c,k]=intros[m],tone=t>=0?t:k;
+ root.style.setProperty('--tone',color(tone));
+ $('.edition').textContent=m?'2026  /  '+('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')[m-1]):'AI  /  YEAR IN REVIEW';
+ $('.number').innerHTML=m?pad(m)+'<small>月</small>':'2026';
+ $('h1').textContent=focus?names[t]+'年度回顾':m&&t>=0?names[t]+' · '+group.length+' 件大事':h;
+ $('.catch').textContent=focus?summary[t][0]:m&&t>=0?group[0][3]:c;
+ $('.counter').textContent=(m?pad(m)+' / 12':'01 — 12')+'   ·   '+(t<0?'全部主题':names[t]);
+ $('#r26home').setAttribute('aria-pressed',isYear);
+ $$('.legend button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===t);b.setAttribute('aria-label',names[i]+(t===i?'，取消主题选择':'，查看全年'))});
+ $$('.slot').forEach((s,i)=>{
+  const a=monthly[i+1],n=a.filter(r=>t<0||r[2]===t).length,b=s.querySelector('button');
+  s.classList.toggle('on',m===i+1);b.disabled=!n;b.setAttribute('aria-pressed',m===i+1);b.setAttribute('aria-label',(i+1)+' 月，'+n+' 条'+(names[t]||'')+'事件');
+  s.firstChild.innerHTML=a.slice().reverse().map(r=>mark(r[2],t>=0&&t!==r[2],pad(r[0])+'.'+pad(r[1])+' · '+r[3])).join('');
+ });
+ const page=focus?group.slice(offset,offset+5):group;
+ $('h2').textContent=isYear?'全球 AI 的四个季度':(m?m+' 月':'全年')+' · '+(names[t]||'大事记');
+ $('.meta').textContent=isYear?'12 个月 · 54 件大事':(focus?(offset+1)+'–'+(offset+page.length)+' / '+group.length+' 条':group.length+' 件大事');
+ $('.stories').innerHTML=isYear?seasons.map(([d,h,c,keys],i)=>entry(d,i,h,c,keys,true)).join(''):page.map(([a,b,k,h,c,key])=>entry(pad(a)+'.'+pad(b),k,h,c,[key])).join('');
+ $('.tail').replaceChildren();
+ if(focus&&group.length>5){
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=offset+5<group.length?'后续事件 →':'↺ 回到第一条';
+  b.onclick=()=>{offset=offset+5>=group.length?0:offset+5;draw();save()};$('.tail').append(b)
+ }
+ for(const el of [$('.stories'),$('.track')]){el.classList.remove('fade');void el.offsetHeight;el.classList.add('fade')}
+ repaint();
+}
+function restore(state){
+ const s=state?.modelContent?.edition==="AI-2026"?state.privateContent||{}:{};
+ if(timer&&s.m===m&&s.t===t&&s.offset===offset)return;
+ stop();
+ t=Number.isInteger(s.t)&&s.t>=0&&s.t<5?s.t:-1;
+ m=months().includes(s.m)?s.m:0;
+ offset=!m&&t>=0&&Number.isInteger(s.offset)&&s.offset>=0&&s.offset<active().length&&s.offset%5===0?s.offset:0;draw()
+}
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),tau=Math.PI*2,{sin,cos,PI}=Math;
+const probe=document.createElement('span');probe.hidden=true;root.append(probe);
+const getColor=v=>{probe.style.color=v;return getComputedStyle(probe).color};
+let swatches,fg,paper,dim,highlight,W,H,R,scale,clock=0,frame=0,anim=0,visible=true,last=0,pointer=0,lean=0,cur=0,back;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function line(g,x,y,X,Y,color,width=1,opacity=1){
+ g.globalAlpha=opacity;g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()
+}
+function dot(g,x,y,r,color,a=1){
+ g.globalAlpha=a;g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()
+}
+function ring(g,r,col,w,alpha,start=0,end=tau){
+ g.globalAlpha=alpha;g.lineWidth=w;g.strokeStyle=col;g.beginPath();g.arc(0,0,r,start,end);g.stroke()
+}
+const dates=rows.map(([mo,d])=>(Date.UTC(2026,mo-1,d)-Date.UTC(2026,0,1))/86400000);
+function repaint(){
+ const box=canvas.getBoundingClientRect();W=box.width;H=box.height;if(!W||!H)return;
+ scale=Math.min(2.5,Math.max(1.5,devicePixelRatio||1));
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ R=Math.min(.415*H,.39*W);
+ swatches=Array.from({length:6},(_,k)=>getColor(color(k)));
+ fg=getColor('var(--foreground)');paper=getColor('var(--background)');dim=getColor('var(--soft)');highlight=getColor('var(--tone)');
+ back=document.createElement('canvas');back.width=canvas.width;back.height=canvas.height;
+ const g=back.getContext('2d');g.scale(scale,scale);g.translate(.503*W,.5*H);
+ const radius=R*.95;
+ let seed=226;const ran=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let j=0;j<170;j++){
+  const x=(ran()-.5)*W,y=(ran()-.5)*H;if(Math.hypot(x,y)<R*.76)continue;
+  const a=ran()*.48+.2;
+  if(j%13===0){line(g,x-2,y,x+2,y,highlight,.8,a);line(g,x,y-2,x,y+2,highlight,.8,a)}
+  else dot(g,x,y,ran()*.85+.2,swatches[j%5],a);
+ }
+ for(let j=0;j<120;j++){
+  const a=j/120*tau,r1=radius*(j%10===0?.902:j%5===0?.93:.968);
+  line(g,cos(a)*r1,sin(a)*r1,cos(a)*radius,sin(a)*radius,dim,j%10===0?1.2:.6,j%10===0?.8:.4);
+ }
+ for(let j=0;j<12;j++)ring(g,R*1.046,highlight,m===j+1?2.3:.9,m===j+1?.95:.25,(j-3)*PI/6+.02,(j-2)*PI/6-.02);
+ let prev=-10,level=0;
+ dates.forEach((d,j)=>{
+  level=d-prev<4?(level+1)%3:0;prev=d;
+  const a=tau*d/365-PI/2,r=(1.045+level*.053)*R,active=(!m||m===rows[j][0])&&(t===-1||t===rows[j][2]);
+  dot(g,r*cos(a),r*sin(a),active?(m||t>=0?2.8:1.75):1.1,swatches[rows[j][2]],active?1:.26)
+ });
+ if(reduced.matches)cur=m;
+ paint();run()
+}
+function paint(){
+ if(!back||!R)return;
+ const g=ctx;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.globalAlpha=1;g.drawImage(back,0,0);
+ g.setTransform(scale,0,0,scale,.5*W*scale,.51*H*scale);
+ const pulse=clock*.95,turn=.72+.12*sin(clock*.5)+lean*.35+cur*.23,side=R*.56;
+ const project=(x,y,z)=>[(x*cos(turn)-y*sin(turn))*side,((x*sin(turn)+y*cos(turn))*.62-z*.86)*side];
+ const path=(points,c,a=1,stroke=0)=>{
+  g.beginPath();for(const [x,y] of points)g.lineTo(x,y);
+  g.globalAlpha=a;if(stroke){g.lineWidth=stroke;g.strokeStyle=c;g.stroke()}else{g.fillStyle=c;g.fill()}
+ };
+ const platform=(size,z,c,alpha)=>{
+  const pts=[[-size,-size],[size,-size],[size,size],[-size,size],[-size,-size]].map(([x,y])=>project(x,y,z));
+  path(pts,paper,.95);path(pts,c,alpha);path(pts,c,.95,1.1)
+ };
+ const halo=g.createRadialGradient(0,0,0,0,0,R);halo.addColorStop(0,highlight);halo.addColorStop(1,'transparent');dot(g,0,0,R,halo,.35);
+ for(let edge=0;edge<4;edge++){
+  for(let j=-4;j<=4;j++){
+   const coord=(f,t)=>project(...[[f,t],[-f,t],[t,f],[t,-f]][edge],-.42);
+   const p=j*.18,tone=swatches[(11+edge+j)%5],f=1.41+.33*cos(j*4+edge);
+   const legs=[coord(.94,p),coord(1.16,p),coord(1.32,p*1.32),coord(f+.45,p*1.32)];
+   path(legs,tone,.52,.8);dot(g,...legs[3],1.35,tone,.82);
+   const pos=(clock*.42+edge*.44+(j+4)*.36)%1;dot(g,...coord(.97+pos*(f-.52),p*(1+.32*Math.min(1,Math.max(0,(pos*(f-.52)-.19)/.16)))),1.55,tone,.95)
+  }
+ }
+ for(let j=0;j<12;j++)platform(1,-.46+j*.025,highlight,.41+j*.018);
+ platform(1,-.15,highlight,.13);
+ for(let j=0;j<4;j++)platform(.84,.03+j*.038,swatches[0],.23);
+ platform(.81,.17,highlight,.15);
+ for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){
+  let h=.25+.14*sin(a*.77+clock*2)+.15*cos(b*.82+cur+clock)+.13*cos((b+a)*.88+clock*2),x=a*.17,y=b*.17;
+  h+=.14;const s=project(x,y,.17),p=project(x,y,h),col=swatches[(a+b+10+Math.floor(cur+.5))%5];
+  line(g,...s,...p,highlight,.7,.44);dot(g,...p,Math.max(1.3,R*.018),col,.87);
+ }
+ const z=.92+sin(pulse)*.066;
+ platform(.63,z,highlight,.18);
+ g.save();g.transform(cos(turn),sin(turn)*.62,-sin(turn),cos(turn)*.62,0,-z*.86*side);
+ for(let j=-4;j<=4;j++){line(g,-side*.61,j*.133*side,side*.61,j*.133*side,highlight,.6,.25);line(g,j*.133*side,-side*.61,j*.133*side,side*.61,highlight,.6,.25)}
+ g.rotate(-Math.round(turn/(PI*.5))*PI*.5);
+ g.globalAlpha=1;g.fillStyle=fg;g.font='900 '+(side*.72)+'px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('AI',0,side*.04);g.restore();
+ const a=-PI*.5+(cur?cur-.5:clock*.15)*tau/12,x=R*1.045*cos(a),y=R*1.045*sin(a);
+ dot(g,x,y,7.5,highlight,.22);dot(g,x,y,4.3,paper);dot(g,x,y,3.1,highlight);
+ if(timer&&m)ring(g,R*.998,highlight,2,1,-PI*.5,-PI*.5+tau*progress);
+}
+
+function cycle(now){
+ anim=0;if(!root.isConnected||!visible||document.hidden)return;
+ if(now-last>=48){
+  const dt=Math.min(70,now-last);last=now;
+  if(!reduced.matches){clock+=dt*.001;cur+=(m-cur)*.16;lean+=(pointer-lean)*.12}
+  paint()
+ }
+ run()
+}
+function run(){if(!anim&&visible&&!document.hidden&&(!reduced.matches||timer))anim=requestAnimationFrame(cycle)}
+$('.sleeve').addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();pointer=Math.min(1,Math.max(-1,(e.clientX-b.left)/b.width*2-1))});
+$('.sleeve').addEventListener('pointerleave',()=>pointer=0);
+new ResizeObserver(repaint).observe(canvas);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;run()}).observe(root);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repaint);
+reduced.addEventListener('change',repaint);
+document.addEventListener('visibilitychange',run);
+
+restore(recall());
+})();
+</script></body></html>
